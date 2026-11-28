@@ -111,53 +111,87 @@ STATS_PLACEHOLDER_VALUES = {
     "loc_del": "0",
 }
 
-# ASCII art: 22 rows x 33 columns, in the same "$&Xx+;:. " density ramp the
-# original template used (darkest to lightest: '&' '$' 'X' 'x' '+' ';' ':'
-# '.' ' '). Produced by area-weighted downsampling + Floyd-Steinberg
-# dithering of a neofetch-style ASCII art piece, cropped to its content
-# bounding box before downsampling. Rows are left-padded with today's
-# ART_X offset (not embedded in the strings) so re-centering only requires
-# changing ART_X below, not regenerating this list.
+# ASCII art: 52 rows x 72 columns, in the "&$Xx+;:,." density ramp (darkest
+# to lightest: '&' '$' 'X' 'x' '+' ';' ':' ',' '.' ' '). Produced from the
+# cleanly segmented portrait (background and studio shadow removed, cropped
+# tightly to the subject bounding box before resampling) using area-weighted
+# downsampling, local feature/contour preservation, silhouette feathering on
+# partial boundary cells, and moderate Floyd-Steinberg dithering. Rows are
+# left-padded with ART_X below so re-centering only requires updating ART_X.
 ASCII_ART = [
-    "          ..;+++Xx++;.           ",
-    "       .;x$&&&$&X$$$$X;.         ",
-    "      ;$&&&$$$$$$$$$$X$X.        ",
-    "     .$&&&$&$$$$&$$$&$&&+        ",
-    "      ;xXxxXxxX$$$$XX$XX&x       ",
-    "     ..:.:..::;xXXXXXxXX$$       ",
-    "    .........:+xxx+++xxX$$       ",
-    "    :.......:;+;+;;;++xXX+       ",
-    "    ..;;:....::;++;+;++xX:       ",
-    "     :;+;;.....:;;;;;++Xx.       ",
-    "   ...;;:;::...;;;;;;:+x.        ",
-    "   .:.:.......::..;x:;+.         ",
-    "    ++:.......:;::..:::          ",
-    "    .;+:.....;;+:::::.:x         ",
-    "    ..::..::++++;;::  x$x        ",
-    "    X;:;;:;+x++;::...x$$$x       ",
-    "   :$$$x++++;;;:.. :X$$&$Xx:     ",
-    "   x$$$x ;X:...  :x$$$$$XXXX:    ",
-    "  .$$$&$;;x..  ;X$$$$$$$XXXXX.   ",
-    "  x$$$&$+   .;X$$$$$$$XXXXXXXX;  ",
-    " +X$$&&$$: .x$X$&$$$$XXXXXXXXXX; ",
-    "x$$$$&$X: ;X$$X$X$XXXXXXXXXXXXXX.",
+    "                                 ...,,,,.                               ",
+    "                         .,,:;;;&&&&&&&&&;;;:,.                         ",
+    "                     .,:;&&&&&&&&&&&&&&&&&&&&&&;.                       ",
+    "                   ,;&&&&&&&&&&&&&&&&&&&&&&&$&&&&;,                     ",
+    "                 :&&&&&&&&&&&&&&&&&&&&&&&&$&$$&&$&&:                    ",
+    "               :$&&&&&&&&&&&&&&&&&$$&&&$&$&$&&$$&$&&;                   ",
+    "              ;&&&&&&&&&&&&&&$&$$&&&$$$&&$$&$&$&&&&&&;                  ",
+    "             :&&&&&&&&&&&&&&$&&&&$&&$&&$&&$&&&&&&&&&&&;                 ",
+    "             ;&&&&&&&&&&&&&$&&&$&&$&&&&&&&&&&&&&&&&&&&&;                ",
+    "             :$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&:               ",
+    "             :x$&&&&&&&&&&&&$&$&&&&$&&&$$$$$$$$$&$$$&&&&$.              ",
+    "            .++xxxXXXXXXXxXxXXXXX$$&&&&&&&$&&$$$$$$$$&&&&,              ",
+    "            :;++++++++;+;+++xxxXXX$$$$$$&&$$&$$$$$X$$&&&&:              ",
+    "            ;+;;;;;;;;;;;:;;;++xXXXX$$&$$$$$X$$$$X$&$&&&&:              ",
+    "           ;;;;;;;;;;;;;;;;:;;xXX$$$$$X$XXXXXXXXX$$$$&&&&:              ",
+    "          ,;;;;;;;;;;;;;;;;:;xxXXXX$XXXXXXXXXXXXX$$$$&&&&,              ",
+    "         ,;;;;;;:;;;;;;;;;;++xXxXXXXxXXXxXXxXXXXXXX$$&&&&.              ",
+    "         :x:;:::;:;:;;;;;;+++xxXXXxXXxxxXXxXXXXXXX$$$$$&&               ",
+    "         .;;:;:::::;:;;;;;;+xXxXxxXxxXxXXXXxXXXXXXX$$$&&;               ",
+    "         .,x;;;;;:::;:;;;;;;+xxxxxxXXxxxxXxXxxXxXXXX$$&&,               ",
+    "           ;;X&&$$x+::::;;;;;;++xXxxXxXXxXxXxxxxXXXXX$&;                ",
+    "           ;:;+xxxX$$x;::;;;;;;;+XxXxxxxXxXXxxxxxXXXX$&:                ",
+    "          :;+xXXXX+;+xXx;;;;;;;;;+xxxXxXxXXXX$$XXX$X$&&.                ",
+    "         .:;xxXXX$&$Xx++++;;;;;:;xxxXxXXXxx;;;+X$$$$$&:                 ",
+    "        .:::;xxxx+xx$&$x+++;;;;;:+Xxx$xx+;+X$XXx;$XX&;                  ",
+    "       ,;::;;;++xx+;++++++;;;;;;;+xxXx+;xx$Xx++$++$&&.                  ",
+    "      .;:;::;xx;;+x+;;:;;;;;;;;;;xxXx;;;;$$$X+;$x+&&.                   ",
+    "      .:+;;::;$;;:;;::::::;;;;;;;xxX+;;;:$$$$x;x+&&.                    ",
+    "        ,$+x;+&+::::::;;;;;;;;;;+xxX+:;Xx;xXxx+;x&,                     ",
+    "        .$&&&x+;;:::;;;;;;++;;;;+XxX+;;++;:+x+++X:                      ",
+    "         +xX&Xx;::;;;;;;;;;;;+;+xxXX+;x;+;::;+++x+:                     ",
+    "         :xxxX&$;::;;;;;;;+;;+xXXXX$x+$:::;xx++x+.&;.                   ",
+    "         .++XXX&X::;;;;+;;;;+xXxXXXXx+XXxXXx+++x..x&&,                  ",
+    "          .;++xX$;:;;;;;+;+xXXx$XXX$+xXXxx++;+x,..$&&&,                 ",
+    "          .;;;++++:;;+;+;xxXXXXXX$XxxxxXx+;+++, .X&&&&&.                ",
+    "          &;:;;;++;;;;+xxXXXXX$$Xxxxxxx+;++x+..,$&&$&&&&.               ",
+    "         ,&X,;++++x;++xxXXXX$$XXxXxx++++++x; .:$&&$&&&&&&.              ",
+    "         &&&$xxx$$$XxxxXX$$XXXxXXXxx++++x;.. ;&&&&$$&&&$&&.             ",
+    "        ,&&&&&&&&&&&&&$$XXxxxxXxxx++xxx;... +&&&$$$&&&$$$&&,            ",
+    "        :&&&&&&&&x;xxxxxXxxXxxx++++x+;... .+&&&$&&&$&&$$$$&&:           ",
+    "        ;&&$&$$&$.:;;+X$&;:;+;+++x+,... .+$&&&$&&&$&&&$$$$$&&:          ",
+    "       ,&&$&&$&&$.:;:x$&&x;;;;+x;......+$&&&&$&&&$&&&$$$$$$$$&;         ",
+    "       ;&&$$&$&&&X:::X&&&x;+xx;.....,x&&&&&&&&&$$$&&&$$$$$$$$&&:        ",
+    "      ,&&&&$$&&&&&X,,$&&&X++,.....,x&&&&&$&&&$$$$$$&$$$$$$$$$$$&:       ",
+    "      ;&&$$$$&&&&&&+;$$X+,......,x&&&&&$$&&&$$$$&$$$&$$$$$$$$$$&&;      ",
+    "     ,&&&&$$&&&&&Xx;:,. . . . ,x&&&&&$$$&&$$$$$&$$$$$$$$$$$$$$$$$&;     ",
+    "     ;&&$$$$&&&&&X$x. . . . .+&&&&$&$$$$&&$&$&$$$$$$$$$$$$$$$$$$$&&:    ",
+    "    ,&&&&$$&&&&&&&&&:. ... :X&&$$$$$$&&&&$$$$$$$$$$$$$$$$$$$$$$$$$&&:   ",
+    "   ,&&&$$$$&&&&&$&&&&; . .+&&&$$$$&&&&&$$$$$$$$$$$$$$$$$$$$$$$$$$$$&&,  ",
+    "  ;&&$$$$$$&&&&$&&&&$;. .X&&&$$$$$&$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$&&, ",
+    " :&&$$$$$$&&&&$$&&$+,..:$&&$$$$$$$&$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$&&.",
+    ",&&&$$$$$$&&$&$&&;.. .;&&&$$$$$$$$&$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$&&:",
 ]
 
 # Horizontal offset (px) of the ASCII art from the card's left edge.
 # Derivation: the art occupies x=[15, 390) (390 is where the info column's
-# "x" attribute starts). Rendering ASCII_ART at x=15 and measuring the
-# actual ink bounding box (cairosvg, scale 1.5, threshold on pixel diff from
-# the card background) gave a rendered content width of ~306px. Centering
-# that inside the 375px-wide [15, 390) band means a left margin of
-# (375 - 306) / 2 ~= 34.5px, i.e. ART_X = 15 + 34.5 ~= 48 (rounds to a
-# left/right margin of ~34px each, confirmed by re-measuring after the
-# change). If ASCII_ART's dimensions change, re-measure -- don't guess.
-ART_X = 48
+# "x" attribute starts). Rendering ASCII_ART at x=15 with ART_FONT_SIZE=8,
+# ART_ROW_HEIGHT=7.5, ART_Y=62 and measuring the actual ink bounding box
+# (librsvg + cairo, threshold > 5 on RGB diff from #161b22) gave a rendered
+# content width of 345px (x=[15, 359]) and height of 386px (y=[60, 445],
+# aspect 0.8938 matching the cropped 384x428 portrait aspect 0.8972).
+# Centering 345px inside the 375px-wide [15, 390) band gives
+# (375 - 345) / 2 = 15px margin on each side, i.e. ART_X = 15 + 15 = 30
+# (ink spans x=[30, 374], 15px clear of INFO_X=390). If ASCII_ART's
+# dimensions change, re-measure -- don't guess.
+ART_X = 30
+ART_Y = 62
+ART_FONT_SIZE = 8
 
 # Card geometry. Height must equal the y of the last content row + 20.
 CARD_WIDTH = 985
 CARD_HEIGHT = 470
-ART_ROW_HEIGHT = 20
+ART_ROW_HEIGHT = 7.5
 INFO_X = 390
 SEPARATOR_TARGET_WIDTH = 60  # same target width today.py's dot leaders use
 
@@ -287,10 +321,11 @@ def make_svg(theme_name):
     parts.append("</style>")
     parts.append(f'<rect width="{CARD_WIDTH}px" height="{CARD_HEIGHT}px" fill="{t["bg"]}" rx="15"/>')
 
-    parts.append(f'<text x="{ART_X}" y="30" fill="{t["text"]}" class="ascii">')
+    parts.append(f'<text x="{ART_X}" y="{ART_Y}" font-size="{ART_FONT_SIZE}px" fill="{t["text"]}" class="ascii">')
     for i, row in enumerate(ASCII_ART):
-        y = 30 + i * ART_ROW_HEIGHT
-        parts.append(f'<tspan x="{ART_X}" y="{y}">{esc(row)}</tspan>')
+        y = ART_Y + i * ART_ROW_HEIGHT
+        y_str = f"{y:g}"
+        parts.append(f'<tspan x="{ART_X}" y="{y_str}">{esc(row)}</tspan>')
     parts.append("</text>")
 
     parts.append(f'<text x="{INFO_X}" y="30" fill="{t["text"]}">')
@@ -299,7 +334,7 @@ def make_svg(theme_name):
     parts.append("</text>")
     parts.append("</svg>")
 
-    art_bottom = 30 + (len(ASCII_ART) - 1) * ART_ROW_HEIGHT
+    art_bottom = ART_Y + (len(ASCII_ART) - 1) * ART_ROW_HEIGHT
     if abs(art_bottom - last_y) > ART_ROW_HEIGHT:
         print(
             f"warning: ASCII art bottom (y={art_bottom}) and info block "

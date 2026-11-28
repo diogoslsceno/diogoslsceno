@@ -4,7 +4,8 @@ on:
     branches:
       - main
   schedule:
-    - cron: "0 4 * * *"
+    # 07:17 UTC = 04:17 BRT (UTC-3); off-peak minute avoids :00 queue spikes.
+    - cron: "17 7 * * *"
   workflow_dispatch:
 permissions:
   contents: write

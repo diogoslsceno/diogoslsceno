@@ -2,7 +2,8 @@ name: Pac-Man contribution graph
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    # 07:23 UTC = 04:23 BRT (UTC-3); staggered after build.yaml to avoid overlap.
+    - cron: "23 7 * * *"
   workflow_dispatch:
   push:
     branches:

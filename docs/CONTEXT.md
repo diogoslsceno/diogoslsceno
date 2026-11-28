@@ -40,11 +40,11 @@ dark_mode.svg                 scripts/build_svgs.py. Don't hand-edit these.
 tests/                        34 automated tests. Must pass before every
                               commit (the Action also runs them first and will
                               refuse to update the README if they fail).
-.github/workflows/build.yaml  Daily cron (04:00 UTC) + push + manual trigger.
+.github/workflows/build.yaml  Daily cron (07:17 UTC / 04:17 BRT) + push + manual trigger.
                               Runs tests, regenerates the dynamic fields
                               (Uptime, GitHub Stats), commits if anything
                               changed. See section 6 for the permissions model.
-.github/workflows/pacman.yaml Daily cron (04:00 UTC) + push + manual trigger.
+.github/workflows/pacman.yaml Daily cron (07:23 UTC / 04:23 BRT) + push + manual trigger.
                               Generates the animated Pac-Man contribution SVGs
                               and pushes them to the dedicated `output` branch.
 cache/                        requirements.txt, plus a per-user hashed cache
@@ -173,9 +173,10 @@ way that reintroduces one of these:
   share the card: art occupies roughly `x=[15, 390)`, info starts at
   `x=390`. An early version left the art flush against the left edge, which
   both looked off-center and, before the art was narrowed, actually
-  overlapped the text column at its widest rows. The current `ART_X = 48`
-  was derived by rendering the card and measuring the actual ink bounding
-  box (see the comment above `ART_X` in `scripts/build_svgs.py`) -- if you
+  overlapped the text column at its widest rows. The current `ART_X = 30`
+  (with `ART_Y = 62`, `ART_FONT_SIZE = 8`, `ART_ROW_HEIGHT = 7.5`) was
+  derived by rendering the card and measuring the actual ink bounding box
+  (see the comment above `ART_X` in `scripts/build_svgs.py`) -- if you
   change `ASCII_ART`'s dimensions, re-measure, don't eyeball it.
 - **Ids drifting between the SVG and `today.py`.** `today.py` looks up
   fields by exact `id` (e.g. `languages_programming_value`). Early drafts of
