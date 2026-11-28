@@ -93,6 +93,32 @@ class PrivateRepositoryStatsTests(unittest.TestCase):
         ):
             self.assertEqual(generate_readme.actions_safe_commit_counter(7), 301)
 
+    def test_public_repository_stats_uses_auth_header_and_falls_back_on_403(self):
+        original_headers = today.HEADERS
+        original_cache = generate_readme._PUBLIC_STATS_CACHE
+        today.HEADERS = {"authorization": "token test-token"}
+        generate_readme._PUBLIC_STATS_CACHE = None
+        self.addCleanup(setattr, today, "HEADERS", original_headers)
+        self.addCleanup(setattr, generate_readme, "_PUBLIC_STATS_CACHE", original_cache)
+
+        forbidden = mock.Mock(status_code=403, text="forbidden")
+        success = mock.Mock(
+            status_code=200,
+            json=mock.Mock(return_value=[{"stargazers_count": 3}]),
+        )
+
+        with mock.patch.object(
+            generate_readme.requests, "get", side_effect=[forbidden, success]
+        ) as get_mock:
+            stats = generate_readme.public_repository_stats("Vikbg")
+
+        self.assertEqual(stats, {"repos": 1, "stars": 3})
+        self.assertEqual(
+            get_mock.call_args_list[0].kwargs["headers"]["authorization"],
+            "token test-token",
+        )
+        self.assertNotIn("authorization", get_mock.call_args_list[1].kwargs["headers"])
+
 
 if __name__ == "__main__":
     unittest.main()

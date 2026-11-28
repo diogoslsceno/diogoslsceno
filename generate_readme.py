@@ -24,18 +24,9 @@ _PRIVATE_CONTRIBUTED_REPO_COUNT = 0
 _ORIGINAL_COMMIT_COUNTER = today.commit_counter
 
 
-def public_repository_stats(username):
-    """Return public owner repository and star totals using the REST API."""
-    global _PUBLIC_STATS_CACHE
-
-    if _PUBLIC_STATS_CACHE is not None:
-        return _PUBLIC_STATS_CACHE
-
-    repository_count = 0
-    star_count = 0
-    page = 1
-
-    while True:
+def _fetch_public_repositories_page(username, page, headers):
+    """Fetch one page of public owner repositories, retrying transient 5xx responses."""
+    for attempt in range(2):
         response = requests.get(
             PUBLIC_REPOSITORIES_URL.format(username=username),
             params={
@@ -45,13 +36,38 @@ def public_repository_stats(username):
                 "per_page": PUBLIC_PAGE_SIZE,
                 "page": page,
             },
-            headers={
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "Vikbg-profile-readme",
-            },
+            headers=headers,
             timeout=30,
         )
+        if response.status_code < 500 or attempt == 1:
+            return response
+    return response
+
+
+def public_repository_stats(username):
+    """Return public owner repository and star totals using the REST API."""
+    global _PUBLIC_STATS_CACHE
+
+    if _PUBLIC_STATS_CACHE is not None:
+        return _PUBLIC_STATS_CACHE
+
+    base_headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "Vikbg-profile-readme",
+    }
+    auth_headers = {**base_headers, **today.HEADERS} if today.HEADERS else base_headers
+
+    repository_count = 0
+    star_count = 0
+    page = 1
+
+    while True:
+        response = _fetch_public_repositories_page(username, page, auth_headers)
+        if response.status_code in (401, 403) and auth_headers is not base_headers:
+            # Fall back to unauthenticated requests if a scoped token cannot call /users/{user}/repos.
+            auth_headers = base_headers
+            response = _fetch_public_repositories_page(username, page, base_headers)
 
         if response.status_code != 200:
             raise RuntimeError(
