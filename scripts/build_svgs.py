@@ -52,7 +52,7 @@ VALUES = {
     "host_value": "None, Inc.",
     "kernel_value": "Student (Diogo Sales UFPA)",
     "ide_value": "Vim 9.2.1302, VS Code 1.145",
-    "languages_programming_value": "C, Java, Python",
+    "languages_programming_value": "C, Java, PHP, Python",
     "languages_computer_value": "Linux, Docker, Git, GitHub",
     "languages_real_value": "PT-BR (Native), EN (Intermediate)",
     "hobbies_software_value": "Programming Projects, Learning ML",
