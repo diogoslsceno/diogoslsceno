@@ -40,14 +40,14 @@
     <!-- Caso github-readme-stats.vercel.app fique instavel, troque apenas o dominio pelo de uma instancia propria na Vercel. -->
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook,html&bg_color=161b22&hide_border=true&border_radius=15&title_color=ffa657&text_color=c9d1d9"
+      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=161b22&hide_border=true&border_radius=15&title_color=ffa657&text_color=c9d1d9"
     >
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook,html&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
+      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
     >
     <img
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook,html&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
+      src="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
       alt="Most Used Languages"
       width="38%"
     >
