@@ -173,8 +173,8 @@ way that reintroduces one of these:
   share the card: art occupies roughly `x=[15, 390)`, info starts at
   `x=390`. An early version left the art flush against the left edge, which
   both looked off-center and, before the art was narrowed, actually
-  overlapped the text column at its widest rows. The current `ART_X = 30`
-  (with `ART_Y = 62`, `ART_FONT_SIZE = 8`, `ART_ROW_HEIGHT = 7.5`) was
+  overlapped the text column at its widest rows. The current `ART_X = 27`
+  (with `ART_Y = 66`, `ART_FONT_SIZE = 6.5`, `ART_ROW_HEIGHT = 6.0`) was
   derived by rendering the card and measuring the actual ink bounding box
   (see the comment above `ART_X` in `scripts/build_svgs.py`) -- if you
   change `ASCII_ART`'s dimensions, re-measure, don't eyeball it.

@@ -111,87 +111,99 @@ STATS_PLACEHOLDER_VALUES = {
     "loc_del": "0",
 }
 
-# ASCII art: 52 rows x 72 columns, in the "&$Xx+;:,." density ramp (darkest
+# ASCII art: 64 rows x 90 columns, in the "&$Xx+;:,." density ramp (darkest
 # to lightest: '&' '$' 'X' 'x' '+' ';' ':' ',' '.' ' '). Produced from the
-# cleanly segmented portrait (background and studio shadow removed, cropped
-# tightly to the subject bounding box before resampling) using area-weighted
-# downsampling, local feature/contour preservation, silhouette feathering on
-# partial boundary cells, and moderate Floyd-Steinberg dithering. Rows are
-# left-padded with ART_X below so re-centering only requires updating ART_X.
+# full-resolution 1117x1117 source portrait (toMe.jpg), segmented to remove
+# background and studio shadows and cropped tightly to the subject bounding
+# box (934x1028, aspect 0.9086) before area-weighted downsampling, multi-scale
+# facial/collar/lapel detail preservation, silhouette feathering on partial
+# boundary cells, and moderate Floyd-Steinberg dithering.
 ASCII_ART = [
-    "                                 ...,,,,.                               ",
-    "                         .,,:;;;&&&&&&&&&;;;:,.                         ",
-    "                     .,:;&&&&&&&&&&&&&&&&&&&&&&;.                       ",
-    "                   ,;&&&&&&&&&&&&&&&&&&&&&&&$&&&&;,                     ",
-    "                 :&&&&&&&&&&&&&&&&&&&&&&&&$&$$&&$&&:                    ",
-    "               :$&&&&&&&&&&&&&&&&&$$&&&$&$&$&&$$&$&&;                   ",
-    "              ;&&&&&&&&&&&&&&$&$$&&&$$$&&$$&$&$&&&&&&;                  ",
-    "             :&&&&&&&&&&&&&&$&&&&$&&$&&$&&$&&&&&&&&&&&;                 ",
-    "             ;&&&&&&&&&&&&&$&&&$&&$&&&&&&&&&&&&&&&&&&&&;                ",
-    "             :$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&:               ",
-    "             :x$&&&&&&&&&&&&$&$&&&&$&&&$$$$$$$$$&$$$&&&&$.              ",
-    "            .++xxxXXXXXXXxXxXXXXX$$&&&&&&&$&&$$$$$$$$&&&&,              ",
-    "            :;++++++++;+;+++xxxXXX$$$$$$&&$$&$$$$$X$$&&&&:              ",
-    "            ;+;;;;;;;;;;;:;;;++xXXXX$$&$$$$$X$$$$X$&$&&&&:              ",
-    "           ;;;;;;;;;;;;;;;;:;;xXX$$$$$X$XXXXXXXXX$$$$&&&&:              ",
-    "          ,;;;;;;;;;;;;;;;;:;xxXXXX$XXXXXXXXXXXXX$$$$&&&&,              ",
-    "         ,;;;;;;:;;;;;;;;;;++xXxXXXXxXXXxXXxXXXXXXX$$&&&&.              ",
-    "         :x:;:::;:;:;;;;;;+++xxXXXxXXxxxXXxXXXXXXX$$$$$&&               ",
-    "         .;;:;:::::;:;;;;;;+xXxXxxXxxXxXXXXxXXXXXXX$$$&&;               ",
-    "         .,x;;;;;:::;:;;;;;;+xxxxxxXXxxxxXxXxxXxXXXX$$&&,               ",
-    "           ;;X&&$$x+::::;;;;;;++xXxxXxXXxXxXxxxxXXXXX$&;                ",
-    "           ;:;+xxxX$$x;::;;;;;;;+XxXxxxxXxXXxxxxxXXXX$&:                ",
-    "          :;+xXXXX+;+xXx;;;;;;;;;+xxxXxXxXXXX$$XXX$X$&&.                ",
-    "         .:;xxXXX$&$Xx++++;;;;;:;xxxXxXXXxx;;;+X$$$$$&:                 ",
-    "        .:::;xxxx+xx$&$x+++;;;;;:+Xxx$xx+;+X$XXx;$XX&;                  ",
-    "       ,;::;;;++xx+;++++++;;;;;;;+xxXx+;xx$Xx++$++$&&.                  ",
-    "      .;:;::;xx;;+x+;;:;;;;;;;;;;xxXx;;;;$$$X+;$x+&&.                   ",
-    "      .:+;;::;$;;:;;::::::;;;;;;;xxX+;;;:$$$$x;x+&&.                    ",
-    "        ,$+x;+&+::::::;;;;;;;;;;+xxX+:;Xx;xXxx+;x&,                     ",
-    "        .$&&&x+;;:::;;;;;;++;;;;+XxX+;;++;:+x+++X:                      ",
-    "         +xX&Xx;::;;;;;;;;;;;+;+xxXX+;x;+;::;+++x+:                     ",
-    "         :xxxX&$;::;;;;;;;+;;+xXXXX$x+$:::;xx++x+.&;.                   ",
-    "         .++XXX&X::;;;;+;;;;+xXxXXXXx+XXxXXx+++x..x&&,                  ",
-    "          .;++xX$;:;;;;;+;+xXXx$XXX$+xXXxx++;+x,..$&&&,                 ",
-    "          .;;;++++:;;+;+;xxXXXXXX$XxxxxXx+;+++, .X&&&&&.                ",
-    "          &;:;;;++;;;;+xxXXXXX$$Xxxxxxx+;++x+..,$&&$&&&&.               ",
-    "         ,&X,;++++x;++xxXXXX$$XXxXxx++++++x; .:$&&$&&&&&&.              ",
-    "         &&&$xxx$$$XxxxXX$$XXXxXXXxx++++x;.. ;&&&&$$&&&$&&.             ",
-    "        ,&&&&&&&&&&&&&$$XXxxxxXxxx++xxx;... +&&&$$$&&&$$$&&,            ",
-    "        :&&&&&&&&x;xxxxxXxxXxxx++++x+;... .+&&&$&&&$&&$$$$&&:           ",
-    "        ;&&$&$$&$.:;;+X$&;:;+;+++x+,... .+$&&&$&&&$&&&$$$$$&&:          ",
-    "       ,&&$&&$&&$.:;:x$&&x;;;;+x;......+$&&&&$&&&$&&&$$$$$$$$&;         ",
-    "       ;&&$$&$&&&X:::X&&&x;+xx;.....,x&&&&&&&&&$$$&&&$$$$$$$$&&:        ",
-    "      ,&&&&$$&&&&&X,,$&&&X++,.....,x&&&&&$&&&$$$$$$&$$$$$$$$$$$&:       ",
-    "      ;&&$$$$&&&&&&+;$$X+,......,x&&&&&$$&&&$$$$&$$$&$$$$$$$$$$&&;      ",
-    "     ,&&&&$$&&&&&Xx;:,. . . . ,x&&&&&$$$&&$$$$$&$$$$$$$$$$$$$$$$$&;     ",
-    "     ;&&$$$$&&&&&X$x. . . . .+&&&&$&$$$$&&$&$&$$$$$$$$$$$$$$$$$$$&&:    ",
-    "    ,&&&&$$&&&&&&&&&:. ... :X&&$$$$$$&&&&$$$$$$$$$$$$$$$$$$$$$$$$$&&:   ",
-    "   ,&&&$$$$&&&&&$&&&&; . .+&&&$$$$&&&&&$$$$$$$$$$$$$$$$$$$$$$$$$$$$&&,  ",
-    "  ;&&$$$$$$&&&&$&&&&$;. .X&&&$$$$$&$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$&&, ",
-    " :&&$$$$$$&&&&$$&&$+,..:$&&$$$$$$$&$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$&&.",
-    ",&&&$$$$$$&&$&$&&;.. .;&&&$$$$$$$$&$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$&&:",
+    "                                    .,,,:;:;;;;;;;:,,,.                                   ",
+    "                              .,:;;;&&&&&&&&&&&&&&&&&&&;;,.                               ",
+    "                           ,:;&&&&&&&&&&&&&&&&&&&&&&&&&&&&&;.                             ",
+    "                        ,;&&&&&&&&&&&&&&&&$&&&$$&$&&&&$$&&&&&;,                           ",
+    "                      ,;&&&&&&&&&&&&&&&&&&&&$$$&$&&&$$&$$$&&$&&:                          ",
+    "                    ,;&&&&&&&&&&&&$&&&&$&$&$$&&&$$$$$$$$$$$$$$$&$,                        ",
+    "                  ,&&&&&&&&&&&&&&&&$&&&&$$X$$$$&&$$$X$$&$$$$$$$$&&.                       ",
+    "                 :&&&&&&&&&&&&&&$&$&$$$XX&$$&$$$X$&$$$$$$$$&$&&&&&$:                      ",
+    "                .&&&&&&&&&&&&&&$&$&$$$&$$$$$$$$$$X$$$$$$&$&$&$$&&&&&.                     ",
+    "                ;&&&&&&&&&&&&$$&$$$$$$$$$$$$$$$$&&&&$&&&&&&&&&&&&&&&&,                    ",
+    "                ,$&&&&&&&&&&&&$$$&$&&&&$&$$&$&&&$&&&&&&&&&&&&&&&&&&&&X                    ",
+    "                .x&&&&&&&&&&&$&&&&&&&&&&&&&$$&&&&&$$$$$$$$$$$&$&$&&&&$:                   ",
+    "                .;x$&&&&&&&&&&&$&&$$&$$&&$&&$&&&$$$$$$$$$$$$$X$X$&&&&&$,                  ",
+    "                ;+++xxxxXXXXXXxxxXxXx+xXX$$&$&$&&&$&$$$&$XX$$$XX$X&&&&&:                  ",
+    "               ,;++;+;++++;+;+;+;++x+XxxXxXX$X$$$$$$&$$$$$$XXXXXX$&$&&&;                  ",
+    "               :;+;+;;;;::::::::::;;+++xX$XXXX$$$&$$X$&$XX$XX$X$X$&$&&&;                  ",
+    "              .;;;;;:;;:;:::::::::::;;++xXXXX$$&$$$$XXxX$XX$XX$$$$&&&&&;                  ",
+    "              ;;;;;:;:;:;;:;:;:::::,,+xXXXXX$$XXX$xxXxXXxXxXXXX$$$&&&&&;                  ",
+    "             :;;;;;;:;;;;;;;;;;:::::+xXXXXxX$$XXXxXxXXxXX+XXxXX$$$&&&&&:                  ",
+    "            ::;;;;::::;:;;;;;;;:::;++xxxxXXXxxxXxXxxXxXxxXXXXXXX$$&$&&&,                  ",
+    "           ,X::::::::::;:::;;::;;++;xXxxXXxxXxxxxxxXX+XxXXXXXXXX$$$&&&&.                  ",
+    "           .&;:::::::::::;:;:;;:;;+xxxxXXxxXxxxxxxxX+XXxXXXXXXXX$$$$$&&                   ",
+    "            ,$,:::,::::::::;;;;;;;++XxxxxxxxxxXxxXxXxxxxxxXXXXXX$$X$&&;                   ",
+    "            .:+:;::,,,,,::::::;:;:;+xxxxxx+XxXxxxxxXxXXxxxxxxxXXXX$$&&,                   ",
+    "             .X:x$$XXx+:,,,::::;;;;;;;+xxxxxxxxxxXxxxxxx+xxxxxXXXX$$&;                    ",
+    "              ;,,+XX$&&&$+,,,::::;;:;:;;+XxxXxxxXxXXxxXxx+xxxXXXXX$&&:                    ",
+    "             ,:;;+x+;::+X$$x;,::;:;:;::::xXxxxxxxxxxxXxxxxxxxXXXXX$&&.                    ",
+    "            .:;+xXXXX&x:,:+xXx;;;;;;;;:::;xx+xxxxxxXXXXX$$&XXXX$X$&&:                     ",
+    "            ,,;+xxXXxX$&$x+;;+++;;:;:::::+xxXxxXXXXx++:,,:+X&$X$X$&&.                     ",
+    "           ,:,:;+xxxx+xxX&&$x+++;;:;;;:::;xxxxXXx+;;::xXXXx:;$XXX$&,                      ",
+    "          ::::::;+x+xx;;;+xXxx+++;;;;;:::;xxxXX++;;+x$$XxxXX:+$$&&:                       ",
+    "         ;:::::;+;+;+xx+;:;;;;;;;;;;;;;::++xxX+:;;xXX&x+:.+$+,$&&:                        ",
+    "        :::::..:+X;:;;;+;;::::::;;;:;;;::xxxX+::;,.X$$X$+,;$+:&&:                         ",
+    "        ,;+;;:,..+X:::::::,,:::::::;;;::;xxxX+::::.X$$X$X::x:$&:                          ",
+    "          ,$+;:::x&;,,::,:::::;;;;;;;;::++xxX;,:;X+,+$XX;;;:+&;                           ",
+    "           ;X$&XXXx;,,,:,::;;;;;;+;;;;::;xxxx;,;;x+:.,+XX;;+x&.                           ",
+    "           ;$&&$;::;,,:,:;;;;;;;;;;;;;:;xxxXX;::+,x+,,::;+++x:.                           ",
+    "           ,;;x$&Xx:,,::::;;;;;;;;;;;;;+xxXXX+:;x.;;,..;+++xx.&,                          ",
+    "            +x+;x&&X:,,::;;;;;;;;;;;;+XxXXXX$+;Xx.,.,:xx+++x; x&;.                        ",
+    "            :+xXXxX&x,,:;;;;;;;;;;:;xXxxXXxX$+;XX++xXXx;+++x. ,&&&.                       ",
+    "             :;;xx$$&;,::;;;;;;;:;+XxxxXXXXXX+;XxXXXxx;+++x.. ;&&&&.                      ",
+    "              ;;;+++x+.::;;;;;;;;xXxxXXXXX$Xx+xXxxxx;;;+++,. .$&&&&&.                     ",
+    "             ;,:::;;;+,,;;;;;;;+xxXxXXxXX$Xx++xxXx+;;++++.. ,$&&&&&&;                     ",
+    "            ,$..:::;+;+,::;;++xXXXxX$X$$Xx+xx+xx++;;++x;.. ,$&&$$&&&&;                    ",
+    "            &&;..;;;+;+;:;;+xxXXXXX$$$Xxxxxxx++++;+++x;.  ;&&&&$$&&&$&;                   ",
+    "           :&&&x,:+x+xXx+;xxxXXX$X$XXxxXXXxx+++++++x;.  .+&&&&$$$&&&$$&;.                 ",
+    "           &&&&&$XXX&&&&&XXxXX$$$XxxxXxXxxx++++++x;.. . x&&&&$$$$&&&$$&&&.                ",
+    "          ,&&&&&&&&&&&&&&&&$XXx+xxxxxxXx++++xxxx;.. . .x&&&&$$$&$&&$$$$&&&,               ",
+    "          :&&&$&&&$&&x;:;;;++XX++xxxx++++++xx+:.. .  .X&&&$$$&&$&&&$X$$$$&&:              ",
+    "          ;&&$&&$&$&&. .:::+x$&;.:;;;++;+xx;.. .   .x&&&&$$&&$$$&&&$X$$$$$&&:             ",
+    "         ,&&&$&$&$&&$..,:,;x&&&x,,:;;;++x;... . ..x&&&&&$&&&&&$$&&$$X$$$$$$&&;            ",
+    "         ;&&&$$&$$&&&;.,,.;$&&&X::;;+x+; .     ,x&&&&&&$&&&&$$$&&&$X$$$$$$$$&&;           ",
+    "        ,&&&$&$$$&&&&&x ..+&&&&X;;+x+:.   . .:X&&&&$&$&&&&$$$$$&&$$$X$$$$$$$$&&;          ",
+    "        ;&&&$$$$$&&&&&$+ .x&&&&$x+;... . . :X&&&&&$$&&&&$$$$$$$$&$$$$$$$$$$$$$&&;         ",
+    "       .&&&$&$$$&&&&&&&&.,X&&$+:...   . .;$&&&&&&$$&&&$$$$$$$$$X$$$$X$$$$$$$$$$&&;        ",
+    "       :&&&$$$$$&&&&&&&$;:+:....   . . ;$&&&&&&$$$$&&$$$$$$&$$$$X$$$$$$$$$$$$$$$&&;       ",
+    "      .&&&$&$$$&&&&&&;.+,. .    . .  :X&&&&$&$$$$$$&$$$$$$$$$$$$$$$$X$$$$$$$$$$$$&&;      ",
+    "      :&&&$$$$$&&&&&&&&&x   . .  . .x&&&&$$&$$$$$$&$&$$$&$$$$$$$$X$$$$$$$$$$$$$$$$&&:     ",
+    "     ,&&&$&$$$$&&&&&$&&&&:.  . .  ;$&&&$$$$$$$$&&&$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$&&:    ",
+    "    ,&&&$$$$$$&&&&&$&&$&&&; .   .x&&&&$$$$$&&&&&&$$$$$$$$$$$$$$X$$XX$$$$$$$$$$$$$$$$&&:   ",
+    "   ;&&$$&$$$X$&&&&$$$&&&&&X  . ,X&&&$$$$$$$&$$$$$$$$$$$$$$$$$$$$X$$$X$$$$$$$$X$$$$$$$&&,  ",
+    "  ;&&$$$$$$$$&&&&$$$&&&&X+. . ;&&&&$$$$$$$$&$$$$$$$$$$$$$$$$$$$X$X$X$$$$$$$$$$$$$$$$$&&&. ",
+    " :&&$$$$$$$$$&&&$$X&&&X:. . .x&&&$$$$$$$$$&&$$$$$$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$$&&; ",
+    ",&&&$$$$$$$$$&&$$&$&&x.. . ,X&&&$$$$$$$$XX&$$$$$$$$$$$$$$$$$$$$$X$X$X$X$$$$$$$$$$$$$$$$&&,",
 ]
 
 # Horizontal offset (px) of the ASCII art from the card's left edge.
 # Derivation: the art occupies x=[15, 390) (390 is where the info column's
-# "x" attribute starts). Rendering ASCII_ART at x=15 with ART_FONT_SIZE=8,
-# ART_ROW_HEIGHT=7.5, ART_Y=62 and measuring the actual ink bounding box
+# "x" attribute starts). Rendering ASCII_ART at x=15 with ART_FONT_SIZE=6.5,
+# ART_ROW_HEIGHT=6.0, ART_Y=66 and measuring the actual ink bounding box
 # (librsvg + cairo, threshold > 5 on RGB diff from #161b22) gave a rendered
-# content width of 345px (x=[15, 359]) and height of 386px (y=[60, 445],
-# aspect 0.8938 matching the cropped 384x428 portrait aspect 0.8972).
-# Centering 345px inside the 375px-wide [15, 390) band gives
-# (375 - 345) / 2 = 15px margin on each side, i.e. ART_X = 15 + 15 = 30
-# (ink spans x=[30, 374], 15px clear of INFO_X=390). If ASCII_ART's
+# content width of 351px (x=[15, 365]) and height of 383px (y=[64, 446],
+# aspect 0.9164 matching the cropped 934x1028 portrait aspect 0.9086).
+# Centering 351px inside the 375px-wide [15, 390) band gives
+# (375 - 351) / 2 = 12px margin on each side, i.e. ART_X = 15 + 12 = 27
+# (ink spans x=[27, 377], 12px clear of INFO_X=390). If ASCII_ART's
 # dimensions change, re-measure -- don't guess.
-ART_X = 30
-ART_Y = 62
-ART_FONT_SIZE = 8
+ART_X = 27
+ART_Y = 66
+ART_FONT_SIZE = 6.5
 
 # Card geometry. Height must equal the y of the last content row + 20.
 CARD_WIDTH = 985
 CARD_HEIGHT = 470
-ART_ROW_HEIGHT = 7.5
+ART_ROW_HEIGHT = 6.0
 INFO_X = 390
 SEPARATOR_TARGET_WIDTH = 60  # same target width today.py's dot leaders use
 
