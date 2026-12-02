@@ -30,16 +30,25 @@ today.py                      Core engine: SVG parsing/editing, GitHub GraphQL
                               alignment. This is what actually runs in CI.
 generate_readme.py            Thin entrypoint the Action calls. Wraps today.py
                               with the private-stats-in-memory-only privacy
-                              guarantee described in its own docstring.
+                              guarantee described in its own docstring, and
+                              refreshes the GitHub Stats + Most Used Languages
+                              cards via profile_cards.py.
+profile_cards.py              Generates stats_{dark,light}.svg and
+                              langs_{dark,light}.svg directly from GraphQL
+                              stats without external hosted SVG dependencies.
 scripts/build_svgs.py         Regenerates dark_mode.svg / light_mode.svg from
                               plain Python data while preserving existing
                               dynamic stats. THIS is how you edit the static
                               text on the card. See section 4.
 light_mode.svg                Committed, ready-to-render output of
 dark_mode.svg                 scripts/build_svgs.py. Don't hand-edit these.
-tests/                        34 automated tests. Must pass before every
-                              commit (the Action also runs them first and will
-                              refuse to update the README if they fail).
+stats_light.svg               Committed, Action-updated GitHub Stats and
+stats_dark.svg                Most Used Languages SVGs embedded by README.md.
+langs_light.svg
+langs_dark.svg
+tests/                        Automated test suite (40 tests). Must pass before
+                              every commit (the Action also runs them first and
+                              will refuse to update the README if they fail).
 .github/workflows/build.yaml  Daily cron (07:17 UTC / 04:17 BRT) + push + manual trigger.
                               Runs tests, regenerates the dynamic fields
                               (Uptime, GitHub Stats), commits if anything

@@ -13,6 +13,7 @@ public Git history.
 
 import requests
 
+import profile_cards
 import today
 
 PUBLIC_REPOSITORIES_URL = "https://api.github.com/users/{username}/repos"
@@ -435,6 +436,7 @@ def main():
     today.loc_counter_one_repo = actions_safe_public_loc_counter_one_repo
     today.commit_counter = actions_safe_commit_counter
     today.main()
+    profile_cards.update_extra_cards()
 
 
 if __name__ == "__main__":

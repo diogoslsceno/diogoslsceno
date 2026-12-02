@@ -24,30 +24,29 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://github-readme-stats.vercel.app/api?username=diogoslsceno&show_icons=true&hide=stars&hide_title=true&bg_color=161b22&hide_border=true&border_radius=15&icon_color=a5d6ff&text_color=c9d1d9&ring_color=ffa657"
+      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/stats_dark.svg"
     >
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://github-readme-stats.vercel.app/api?username=diogoslsceno&show_icons=true&hide=stars&hide_title=true&bg_color=f6f8fa&hide_border=true&border_radius=15&icon_color=0a3069&text_color=24292f&ring_color=953800"
+      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/stats_light.svg"
     >
     <img
-      src="https://github-readme-stats.vercel.app/api?username=diogoslsceno&show_icons=true&hide=stars&hide_title=true&bg_color=f6f8fa&hide_border=true&border_radius=15&icon_color=0a3069&text_color=24292f&ring_color=953800"
+      src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/stats_light.svg"
       alt="Diogo Sales's GitHub Stats"
       width="60%"
     >
   </picture>
   <picture>
-    <!-- Caso github-readme-stats.vercel.app fique instavel, troque apenas o dominio pelo de uma instancia propria na Vercel. -->
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=161b22&hide_border=true&border_radius=15&title_color=ffa657&text_color=c9d1d9"
+      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/langs_dark.svg"
     >
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
+      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/langs_light.svg"
     >
     <img
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=diogoslsceno&layout=compact&langs_count=4&hide=jupyter%20notebook%2Chtml&bg_color=f6f8fa&hide_border=true&border_radius=15&title_color=953800&text_color=24292f"
+      src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/langs_light.svg"
       alt="Most Used Languages"
       width="38%"
     >
