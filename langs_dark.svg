@@ -11,25 +11,25 @@
     </clipPath>
   </defs>
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="25.00" y="48" width="129.89" height="8" fill="#3572A5"/>
-    <rect x="154.89" y="48" width="66.08" height="8" fill="#3178c6"/>
-    <rect x="220.97" y="48" width="35.45" height="8" fill="#555555"/>
-    <rect x="256.42" y="48" width="18.58" height="8" fill="#f1e05a"/>
+    <rect x="25.00" y="48" width="134.82" height="8" fill="#3572A5"/>
+    <rect x="159.82" y="48" width="63.37" height="8" fill="#3178c6"/>
+    <rect x="223.19" y="48" width="33.99" height="8" fill="#555555"/>
+    <rect x="257.19" y="48" width="17.81" height="8" fill="#f1e05a"/>
   </g>
   <g transform="translate(25, 78)">
     <circle cx="5" cy="6" r="5" fill="#3572A5"/>
-    <text x="15" y="10" class="lang-name">Python 51.96%</text>
+    <text x="15" y="10" class="lang-name">Python 53.93%</text>
   </g>
   <g transform="translate(160, 78)">
     <circle cx="5" cy="6" r="5" fill="#3178c6"/>
-    <text x="15" y="10" class="lang-name">TypeScript 26.43%</text>
+    <text x="15" y="10" class="lang-name">TypeScript 25.35%</text>
   </g>
   <g transform="translate(25, 103)">
     <circle cx="5" cy="6" r="5" fill="#555555"/>
-    <text x="15" y="10" class="lang-name">C 14.18%</text>
+    <text x="15" y="10" class="lang-name">C 13.60%</text>
   </g>
   <g transform="translate(160, 103)">
     <circle cx="5" cy="6" r="5" fill="#f1e05a"/>
-    <text x="15" y="10" class="lang-name">JavaScript 7.43%</text>
+    <text x="15" y="10" class="lang-name">JavaScript 7.13%</text>
   </g>
 </svg>
