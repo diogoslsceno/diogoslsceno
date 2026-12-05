@@ -1,5 +1,5 @@
-<svg width="330" height="140" viewBox="0 0 330 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages: Python 67.58%, TypeScript 17.84%, C 9.57%, JavaScript 5.01%">
-  <title>Most Used Languages: Python 67.58%, TypeScript 17.84%, C 9.57%, JavaScript 5.01%</title>
+<svg width="330" height="140" viewBox="0 0 330 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages: Python 67.57%, TypeScript 17.84%, C 9.57%, JavaScript 5.02%">
+  <title>Most Used Languages: Python 67.57%, TypeScript 17.84%, C 9.57%, JavaScript 5.02%</title>
   <style>
     .header { font: 600 18px "Segoe UI", Ubuntu, Sans-Serif; fill: #ffa657; }
     .lang-name { font: 400 12px "Segoe UI", Ubuntu, Sans-Serif; fill: #c9d1d9; }
@@ -12,14 +12,14 @@
     </clipPath>
   </defs>
   <g clip-path="url(#lang-bar-clip-dark)">
-    <rect x="25.00" y="48" width="189.22" height="8" fill="#3572A5" stroke="#161b22" stroke-width="0.75"/>
-    <rect x="214.22" y="48" width="49.95" height="8" fill="#3178c6" stroke="#161b22" stroke-width="0.75"/>
-    <rect x="264.18" y="48" width="26.80" height="8" fill="#666666" stroke="#161b22" stroke-width="0.75"/>
-    <rect x="290.97" y="48" width="14.03" height="8" fill="#f1e05a" stroke="#161b22" stroke-width="0.75"/>
+    <rect x="25.00" y="48" width="189.20" height="8" fill="#3572A5" stroke="#161b22" stroke-width="0.75"/>
+    <rect x="214.20" y="48" width="49.95" height="8" fill="#3178c6" stroke="#161b22" stroke-width="0.75"/>
+    <rect x="264.15" y="48" width="26.80" height="8" fill="#666666" stroke="#161b22" stroke-width="0.75"/>
+    <rect x="290.94" y="48" width="14.06" height="8" fill="#f1e05a" stroke="#161b22" stroke-width="0.75"/>
   </g>
   <g transform="translate(25, 78)">
     <circle cx="5" cy="6" r="5" fill="#3572A5"/>
-    <text x="15" y="10" class="lang-name">Python 67.58%</text>
+    <text x="15" y="10" class="lang-name">Python 67.57%</text>
   </g>
   <g transform="translate(175, 78)">
     <circle cx="5" cy="6" r="5" fill="#3178c6"/>
@@ -31,6 +31,6 @@
   </g>
   <g transform="translate(175, 103)">
     <circle cx="5" cy="6" r="5" fill="#f1e05a"/>
-    <text x="15" y="10" class="lang-name">JavaScript 5.01%</text>
+    <text x="15" y="10" class="lang-name">JavaScript 5.02%</text>
   </g>
 </svg>
