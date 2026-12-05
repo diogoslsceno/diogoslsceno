@@ -30,8 +30,8 @@
     >
     <img
       src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/stats_light.svg"
-      alt="Diogo Sales GitHub Stats (12-month commits, PRs, issues, contributions and rank)"
-      width="59%"
+      alt="Diogo Sales GitHub Stats (last-year commits, PRs, issues, contributions and rank)"
+      width="58%"
     >
   </picture>
   <picture>

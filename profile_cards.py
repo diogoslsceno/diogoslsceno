@@ -260,10 +260,10 @@ def render_stats_svg(theme_name, stats):
     dash_offset = circumference * (1.0 - progress)
 
     rows = [
-        ("commits", "Commits (12 mo):", format_compact_stat(stats["commits"])),
+        ("commits", "Total Commits (last year):", format_compact_stat(stats["commits"])),
         ("prs", "Total PRs:", format_compact_stat(stats["prs"])),
         ("issues", "Total Issues:", format_compact_stat(stats["issues"])),
-        ("contributed", "Contributed to (12 mo):", format_compact_stat(stats["contributed_to"])),
+        ("contributed", "Contributed to (last year):", format_compact_stat(stats["contributed_to"])),
     ]
 
     row_parts = []
