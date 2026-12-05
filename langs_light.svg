@@ -1,5 +1,5 @@
-<svg width="330" height="140" viewBox="0 0 330 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages: Python 66.59%, TypeScript 18.38%, C 9.86%, JavaScript 5.17%">
-  <title>Most Used Languages: Python 66.59%, TypeScript 18.38%, C 9.86%, JavaScript 5.17%</title>
+<svg width="330" height="140" viewBox="0 0 330 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages: Python 67.58%, TypeScript 17.84%, C 9.57%, JavaScript 5.01%">
+  <title>Most Used Languages: Python 67.58%, TypeScript 17.84%, C 9.57%, JavaScript 5.01%</title>
   <style>
     .header { font: 600 18px "Segoe UI", Ubuntu, Sans-Serif; fill: #953800; }
     .lang-name { font: 400 12px "Segoe UI", Ubuntu, Sans-Serif; fill: #24292f; }
@@ -12,25 +12,25 @@
     </clipPath>
   </defs>
   <g clip-path="url(#lang-bar-clip-light)">
-    <rect x="25.00" y="48" width="186.45" height="8" fill="#3572A5" stroke="#f6f8fa" stroke-width="0.75"/>
-    <rect x="211.45" y="48" width="51.46" height="8" fill="#3178c6" stroke="#f6f8fa" stroke-width="0.75"/>
-    <rect x="262.92" y="48" width="27.61" height="8" fill="#555555" stroke="#f6f8fa" stroke-width="0.75"/>
-    <rect x="290.52" y="48" width="14.48" height="8" fill="#918636" stroke="#f6f8fa" stroke-width="0.75"/>
+    <rect x="25.00" y="48" width="189.22" height="8" fill="#3572A5" stroke="#f6f8fa" stroke-width="0.75"/>
+    <rect x="214.22" y="48" width="49.95" height="8" fill="#3178c6" stroke="#f6f8fa" stroke-width="0.75"/>
+    <rect x="264.18" y="48" width="26.80" height="8" fill="#555555" stroke="#f6f8fa" stroke-width="0.75"/>
+    <rect x="290.97" y="48" width="14.03" height="8" fill="#918636" stroke="#f6f8fa" stroke-width="0.75"/>
   </g>
   <g transform="translate(25, 78)">
     <circle cx="5" cy="6" r="5" fill="#3572A5"/>
-    <text x="15" y="10" class="lang-name">Python 66.59%</text>
+    <text x="15" y="10" class="lang-name">Python 67.58%</text>
   </g>
   <g transform="translate(175, 78)">
     <circle cx="5" cy="6" r="5" fill="#3178c6"/>
-    <text x="15" y="10" class="lang-name">TypeScript 18.38%</text>
+    <text x="15" y="10" class="lang-name">TypeScript 17.84%</text>
   </g>
   <g transform="translate(25, 103)">
     <circle cx="5" cy="6" r="5" fill="#555555"/>
-    <text x="15" y="10" class="lang-name">C 9.86%</text>
+    <text x="15" y="10" class="lang-name">C 9.57%</text>
   </g>
   <g transform="translate(175, 103)">
     <circle cx="5" cy="6" r="5" fill="#918636"/>
-    <text x="15" y="10" class="lang-name">JavaScript 5.17%</text>
+    <text x="15" y="10" class="lang-name">JavaScript 5.01%</text>
   </g>
 </svg>
