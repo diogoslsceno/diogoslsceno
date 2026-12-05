@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="470px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1015 470" font-family="ConsolasFallback,'JetBrains Mono','DejaVu Sans Mono','Liberation Mono',Consolas,monospace" width="1015px" height="470px" font-size="16px" role="img" aria-label="Diogo Sales GitHub profile overview">
+<title>Diogo Sales - GitHub Profile</title>
 <style>
 @font-face {
 src: local('Consolas'), local('Consolas Bold');
@@ -12,11 +13,11 @@ size-adjust: 109%;
 .value {fill: #0a3069;}
 .addColor {fill: #1a7f37;}
 .delColor {fill: #cf222e;}
-.cc {fill: #c2cfde;}
+.cc {fill: #57606a;}
 text, tspan {white-space: pre;}
 </style>
-<rect width="985px" height="470px" fill="#f6f8fa" rx="15"/>
-<text x="27" y="66" font-size="6.5px" fill="#24292f" class="ascii">
+<rect x="0.5" y="0.5" width="1014" height="469" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="16"/>
+<text x="27" y="66" font-size="6.5px" fill="#24292f" class="ascii" aria-hidden="true">
 <tspan x="27" y="66">                                    .,,,:;:;;;;;;;:,,,.                                   </tspan>
 <tspan x="27" y="72">                              .,:;;;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;;,.                               </tspan>
 <tspan x="27" y="78">                           ,:;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;.                             </tspan>

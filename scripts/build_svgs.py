@@ -30,10 +30,14 @@ from the repository root. It overwrites ``dark_mode.svg`` and
 (``python -m unittest discover -s tests -v``) before committing.
 """
 
+import argparse
+import html
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import profile_theme  # noqa: E402  (path must be extended first)
 import today  # noqa: E402  (path must be extended first)
 
 # --------------------------------------------------------------------------
@@ -201,22 +205,13 @@ ART_Y = 66
 ART_FONT_SIZE = 6.5
 
 # Card geometry. Height must equal the y of the last content row + 20.
-CARD_WIDTH = 985
+CARD_WIDTH = 1015
 CARD_HEIGHT = 470
 ART_ROW_HEIGHT = 6.0
 INFO_X = 390
 SEPARATOR_TARGET_WIDTH = 60  # same target width today.py's dot leaders use
 
-THEMES = {
-    "light": {
-        "key": "#953800", "value": "#0a3069", "add": "#1a7f37",
-        "del": "#cf222e", "cc": "#c2cfde", "bg": "#f6f8fa", "text": "#24292f",
-    },
-    "dark": {
-        "key": "#ffa657", "value": "#a5d6ff", "add": "#3fb950",
-        "del": "#f85149", "cc": "#616e7f", "bg": "#161b22", "text": "#c9d1d9",
-    },
-}
+THEMES = profile_theme.THEMES
 
 # --------------------------------------------------------------------------
 # BUILD LOGIC -- shouldn't normally need to change.
@@ -224,7 +219,7 @@ THEMES = {
 
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return html.escape(s, quote=True)
 
 
 def separator_line(label_html, label_visible_len, y):
@@ -313,9 +308,12 @@ def make_svg(theme_name):
     parts.append("<?xml version='1.0' encoding='UTF-8'?>")
     parts.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'font-family="ConsolasFallback,Consolas,monospace" '
-        f'width="{CARD_WIDTH}px" height="{CARD_HEIGHT}px" font-size="16px">'
+        f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" '
+        f'font-family="ConsolasFallback,\'JetBrains Mono\',\'DejaVu Sans Mono\',\'Liberation Mono\',Consolas,monospace" '
+        f'width="{CARD_WIDTH}px" height="{CARD_HEIGHT}px" font-size="16px" '
+        f'role="img" aria-label="Diogo Sales GitHub profile overview">'
     )
+    parts.append("<title>Diogo Sales - GitHub Profile</title>")
     parts.append("<style>")
     parts.append("@font-face {")
     parts.append("src: local('Consolas'), local('Consolas Bold');")
@@ -331,9 +329,15 @@ def make_svg(theme_name):
     parts.append(f'.cc {{fill: {t["cc"]};}}')
     parts.append("text, tspan {white-space: pre;}")
     parts.append("</style>")
-    parts.append(f'<rect width="{CARD_WIDTH}px" height="{CARD_HEIGHT}px" fill="{t["bg"]}" rx="15"/>')
+    parts.append(
+        f'<rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" '
+        f'fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" rx="16"/>'
+    )
 
-    parts.append(f'<text x="{ART_X}" y="{ART_Y}" font-size="{ART_FONT_SIZE}px" fill="{t["text"]}" class="ascii">')
+    parts.append(
+        f'<text x="{ART_X}" y="{ART_Y}" font-size="{ART_FONT_SIZE}px" '
+        f'fill="{t["text"]}" class="ascii" aria-hidden="true">'
+    )
     for i, row in enumerate(ASCII_ART):
         y = ART_Y + i * ART_ROW_HEIGHT
         y_str = f"{y:g}"
@@ -377,20 +381,77 @@ def _read_existing_dynamic_values(svg_path):
                 today.svg_visible_text(today.require_svg_element(root, "loc_data")),
             ],
         }
-    except Exception:
+    except Exception as exc:
+        print(f"warning: could not preserve dynamic stats from {svg_path}: {exc}", file=sys.stderr)
         return None
 
 
-def main():
+_DYNAMIC_IDS = {
+    "age_data", "age_data_dots",
+    "repo_data", "repo_data_dots", "contrib_data",
+    "star_data", "star_data_dots", "repo_stats_gap",
+    "commit_data", "commit_data_dots",
+    "follower_data", "follower_data_dots", "commit_stats_gap",
+    "loc_data", "loc_data_dots", "loc_add", "loc_del", "loc_del_dots",
+}
+
+
+def _normalized_static_svg(svg_text):
+    from lxml import etree
+
+    parser = etree.XMLParser(resolve_entities=False, no_network=True)
+    root = etree.fromstring(svg_text.encode("utf-8"), parser)
+    for el in root.iter():
+        if el.get("id") in _DYNAMIC_IDS:
+            el.text = ""
+    return re.sub(r"\s+", " ", etree.tostring(root, encoding="unicode")).strip()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build or verify dark_mode.svg and light_mode.svg.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify committed SVGs match build_svgs.py without modifying files.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Generate SVGs in memory without writing files.",
+    )
+    parser.add_argument(
+        "--theme",
+        choices=("all", "light", "dark"),
+        default="all",
+        help="Theme variant to build or verify.",
+    )
+    args = parser.parse_args(argv)
+
     repo_root = pathlib.Path(__file__).resolve().parent.parent
-    for theme in ("light", "dark"):
+    selected_themes = ("light", "dark") if args.theme == "all" else (args.theme,)
+    for theme in selected_themes:
         out_path = repo_root / f"{theme}_mode.svg"
+        generated = make_svg(theme)
+        if args.check:
+            committed = out_path.read_text(encoding="utf-8")
+            if _normalized_static_svg(committed) != _normalized_static_svg(generated):
+                print(
+                    f"error: {out_path.name} drifted from scripts/build_svgs.py. Run: python3 scripts/build_svgs.py",
+                    file=sys.stderr,
+                )
+                return 1
+            print(f"ok: {out_path.name}")
+            continue
+        if args.dry_run:
+            print(f"dry-run: rendered {out_path.name} ({len(generated)} bytes)")
+            continue
         existing = _read_existing_dynamic_values(out_path)
-        out_path.write_text(make_svg(theme), encoding="utf-8")
+        out_path.write_text(generated, encoding="utf-8")
         if existing is not None:
             today.svg_overwrite(out_path, **existing)
         print(f"wrote {out_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

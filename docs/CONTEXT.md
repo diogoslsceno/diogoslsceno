@@ -26,13 +26,13 @@ redistribute this repo or a derivative of it.
 
 ```
 today.py                      Core engine: SVG parsing/editing, GitHub GraphQL
-                              + REST queries, age calculation, dot-leader
-                              alignment. This is what actually runs in CI.
-generate_readme.py            Thin entrypoint the Action calls. Wraps today.py
-                              with the private-stats-in-memory-only privacy
-                              guarantee described in its own docstring, and
-                              refreshes the GitHub Stats + Most Used Languages
-                              cards via profile_cards.py.
+                              queries, hash-indexed LOC cache, timezone-safe age
+                              calculation, dot-leader alignment.
+generate_readme.py            Primary CI entrypoint. Wraps today.py via explicit
+                              dependency injection (no monkey-patching), aggregates
+                              private stats in memory only, and updates extra cards.
+profile_theme.py              Single source of truth for light/dark tokens and
+                              WCAG contrast helpers shared across SVG generators.
 profile_cards.py              Generates stats_{dark,light}.svg and
                               langs_{dark,light}.svg directly from GraphQL
                               stats without external hosted SVG dependencies.
@@ -206,7 +206,9 @@ way that reintroduces one of these:
 ## 8. Testing
 
 ```
-pip install -r cache/requirements.txt --break-system-packages   # if needed
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r cache/requirements.txt
+python3 scripts/build_svgs.py --check
 python -m unittest discover -s tests -v
 ```
 

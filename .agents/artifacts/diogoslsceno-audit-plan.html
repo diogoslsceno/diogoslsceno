@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>diogoslsceno — Auditoria Técnica, Segurança e Plano de Melhorias</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #2ea043;
+      --green-bg: rgba(46, 160, 67, 0.16);
+      --amber: #d29922;
+      --amber-bg: rgba(210, 153, 22, 0.16);
+      --red: #f85149;
+      --red-bg: rgba(248, 81, 73, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --green: #1a7f37;
+      --green-bg: rgba(26, 127, 55, 0.12);
+      --amber: #9a6700;
+      --amber-bg: rgba(154, 103, 0, 0.12);
+      --red: #cf222e;
+      --red-bg: rgba(207, 34, 46, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .container { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.48rem; }
+    h2 { margin: 0 0 12px; font-size: 1.12rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge.ok { color: var(--green); background: var(--green-bg); border-color: var(--green); }
+    .badge.warn { color: var(--amber); background: var(--amber-bg); border-color: var(--amber); }
+    .badge.crit { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+    .badge.info { color: var(--accent); background: rgba(88, 166, 255, 0.12); border-color: var(--accent); }
+    button {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover { border-color: var(--accent); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-value { font-size: 1.32rem; font-weight: 700; margin: 4px 0; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.84em; }
+    details {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .checklist label { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div>
+        <h1>diogoslsceno — Auditoria Completa &amp; Melhorias Baseadas nos 13 Repositórios</h1>
+        <p class="subtitle">
+          Análise integral de segurança, workflows GitHub Actions, motor Python, testes, WCAG/SVG e UX do repositório <code>diogoslsceno/diogoslsceno</code>.
+        </p>
+        <div class="meta">
+          <span class="badge ok">54/54 TESTES APROVADOS</span>
+          <span class="badge ok">4 FASES APLICADAS</span>
+          <span class="badge ok">SHA PINNING &amp; APPSEC APLICADOS</span>
+          <span class="badge ok">WCAG AA &amp; VIEWBOX CORRIGIDOS</span>
+        </div>
+      </div>
+      <button id="themeToggle" type="button">Alternar tema</button>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Suíte de Testes Atual</div>
+        <div class="kpi-value">54 / 54 OK</div>
+        <div class="kpi-sub">40 originais + 14 novos testes (segurança, WCAG, cache, retries, CLI)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Risco Crítico</div>
+        <div class="kpi-value">Mitigado</div>
+        <div class="kpi-sub"><code>pacman.yaml</code> fixado por SHA e restrito a <code>github.token</code></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Bugs &amp; Confiabilidade</div>
+        <div class="kpi-value">Corrigidos</div>
+        <div class="kpi-sub">Cache por hash, loop iterativo, <code>America/Sao_Paulo</code>, DI sem monkey-patch</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Contraste WCAG &amp; SVG</div>
+        <div class="kpi-value">&gt;= 4.5:1 AA</div>
+        <div class="kpi-sub">Tokens em <code>profile_theme.py</code>, <code>viewBox</code>, <code>aria-hidden</code> e colunas alinhadas</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Segurança &amp; Supply Chain (<code>strix</code>, <code>gstack</code>, <code>serena</code>, <code>CLI-Anything</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Severidade</th><th>Arquivo &amp; Linha</th><th>Achado</th><th>Melhoria Recomendada</th><th>Base</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge crit">CRÍTICO</span></td>
+            <td><code>.github/workflows/pacman.yaml:25,28</code></td>
+            <td><code>uses: abozanona/pacman-contribution-graph@main</code> aponta para branch mutável e recebe <code>secrets.ACCESS_TOKEN</code> (PAT clássico com escopo <code>repo</code>). Comprometimento upstream lê/escreve seus repositórios privados.</td>
+            <td>Fixar todas as Actions por commit SHA imutável e passar somente <code>github.token</code> (ou PAT fine-grained estritamente read-only) para o Pac-Man.</td>
+            <td><code>gstack</code> / <code>strix</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">ALTO</span></td>
+            <td><code>build.yaml:20,24</code> &amp; <code>cache/requirements.txt:1-4</code></td>
+            <td>Tags móveis (<code>@v6</code>, <code>@v4</code>), ausência de <code>timeout-minutes</code> em <code>build.yaml</code> e dependências Python sem versão/hash fixados com <code>cache: 'pip'</code>.</td>
+            <td>Pinning por SHA nas Actions, <code>timeout-minutes: 10</code>, dependências pinadas em <code>pyproject.toml</code> / hashes + <code>pip-audit</code>.</td>
+            <td><code>gstack</code> / <code>serena</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">ALTO</span></td>
+            <td><code>today.py:17,546,582</code> &amp; <code>generate_readme.py:32</code></td>
+            <td><code>lxml.etree.parse</code> padrão sem proteção XXE/DTD/network; XPath com f-string (<code>require_svg_element</code>); <code>username</code> interpolado em URL REST sem validação/escape e sem <code>try/except RequestException</code>.</td>
+            <td>Helper único com <code>XMLParser(resolve_entities=False, no_network=True, huge_tree=False)</code>, iteração por atributo em vez de XPath, <code>urllib.parse.quote</code> e tratamento de erro REST.</td>
+            <td><code>strix</code> / <code>CLI-Anything</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge info">MÉDIO</span></td>
+            <td><code>scripts/build_svgs.py:226</code> &amp; <code>profile_cards.py:191</code></td>
+            <td><code>esc()</code> não escapa aspas (<code>quote=True</code>) e <code>lang_colors</code> aceita strings <code>color</code> da API GraphQL sem validar hex.</td>
+            <td>Substituir <code>esc()</code> por <code>html.escape(s, quote=True)</code> e validar padrão <code>^#[0-9a-fA-F]{6}$</code>.</td>
+            <td><code>CLI-Anything</code> / <code>strix</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2. Confiabilidade, Arquitetura &amp; Testes (<code>ponytail</code>, <code>Understand-Anything</code>, <code>superpowers</code>, <code>CLI-Anything</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Severidade</th><th>Arquivo &amp; Linha</th><th>Achado</th><th>Melhoria Recomendada</th><th>Base</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge warn">ALTO</span></td>
+            <td><code>today.py:396,400-404,458-475,519</code></td>
+            <td>Criar ou arquivar 1 único repositório altera <code>len(edges)</code> e dispara <code>flush_cache()</code>, zerando o cache de <strong>todos</strong> os repositórios. Se ocorrer HTTP 403 no meio, <code>force_close_file()</code> persiste o cache zerado. Falha também se <code>cache/</code> não existir.</td>
+            <td>Indexar cache por dicionário <code>{repo_hash: row}</code> preservando entradas intactas e garantir <code>CACHE_DIR.mkdir(parents=True, exist_ok=True)</code>.</td>
+            <td><code>ponytail</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">ALTO</span></td>
+            <td><code>today.py:222-324</code> &amp; <code>generate_readme.py:143-334</code></td>
+            <td>Paginação de commits por recursão mútua triplicada (risco de <code>RecursionError</code> em repos >50k commits) e 3 cópias quase idênticas da query de histórico.</td>
+            <td>Unificar em um único loop <code>while True:</code> iterativo reutilizável para repos públicos e privados.</td>
+            <td><code>ponytail</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge info">MÉDIO</span></td>
+            <td><code>today.py</code> (884L) &amp; <code>generate_readme.py:432-438</code></td>
+            <td>Monólito com estado global mutável + monkey-patching de 5 funções em runtime; rodar <code>today.py</code> direto diverge na contagem do cache; código morto herdado (<code>ARCHIVE_USER_ID</code>, <code>add_archive()</code>, <code>User-Agent: Vikbg-profile-readme</code>).</td>
+            <td>Modularizar em <code>github_client</code>, <code>cache_store</code>, <code>svg_renderer</code> e <code>theme_tokens</code> com contexto explícito, eliminando monkey-patching e código morto (respeitando <code>docs/NOTICE</code>).</td>
+            <td><code>Understand-Anything</code> / <code>serena</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge info">MÉDIO</span></td>
+            <td><code>profile_cards.py</code> &amp; <code>today.py:96,697</code></td>
+            <td><code>generate_readme.py</code> + <code>profile_cards.py</code> consultam <code>followers</code> e <code>OWNER</code> repos duas vezes; formatadores compactos duplicados (<code>"K"</code> vs <code>"k"</code> e bug <code>999_990 -&gt; 1000k</code>); <code>datetime.today()</code> oscila a idade entre BRT e UTC no cron.</td>
+            <td>Compartilhar dados já coletados, criar um único formatador compacto (com arredondamento para <code>M</code>), checar <code>data.get("user")</code> e usar <code>ZoneInfo("America/Sao_Paulo")</code>.</td>
+            <td><code>ponytail</code> / <code>superpowers</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge info">MÉDIO</span></td>
+            <td><code>tests/*.py</code> &amp; CLI / CI</td>
+            <td>Sem testes para <code>cache_builder</code>, <code>graphql_request</code>, <code>format_age</code>, <code>format_compact_number</code> e <code>_read_existing_dynamic_values</code>; sem CLI <code>--check</code> / <code>--dry-run</code>; sem <code>ruff</code>, <code>mypy</code> nem <code>actionlint</code> no CI.</td>
+            <td>Adicionar CLI <code>argparse</code> padronizada, cobertura dos casos críticos e <code>ruff</code> + <code>mypy</code> no workflow (preservando a regra de zero <code>\u2014</code> em <code>test_alignment.py</code>).</td>
+            <td><code>CLI-Anything</code> / <code>superpowers</code> / <code>gstack</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3. UI/UX, Acessibilidade WCAG &amp; Design Tokens (<code>ui-ux-pro-max-skill</code>, <code>unslop</code>, <code>skills</code>, <code>gstack</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Severidade</th><th>Arquivo &amp; Linha</th><th>Achado Medido</th><th>Melhoria Recomendada</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge warn">ALTO WCAG</span></td>
+            <td><code>light_mode.svg:15</code> &amp; <code>langs_*.svg</code></td>
+            <td>
+              <span class="swatch" style="background:#c2cfde"></span><code>.cc</code> claro (<code>#c2cfde</code> em <code>#f6f8fa</code>) = <strong>1.49:1 [FAIL]</strong> (<code>dark.cc</code> = <strong>3.33:1</strong>).<br />
+              <span class="swatch" style="background:#f1e05a"></span>JS claro (<code>#f1e05a</code>) = <strong>1.27:1</strong>; <span class="swatch" style="background:#555555"></span>C escuro (<code>#555555</code>) = <strong>2.32:1</strong>; trilha do anel <code>opacity="0.2"</code> &lt; 3:1.
+            </td>
+            <td>Ajustar tokens semânticos muted para &gt;= 4.5:1 (<code>#57606a</code> claro / <code>#8b949e</code> escuro), ajustar contraste mínimo 3:1 nas barras/círculos e adicionar separadores 1px entre segmentos.</td>
+          </tr>
+          <tr>
+            <td><span class="badge warn">ALTO SVG</span></td>
+            <td><code>scripts/build_svgs.py:315-336</code> &amp; <code>profile_cards.py:258-272,328</code></td>
+            <td>
+              • <code>dark_mode.svg</code> / <code>light_mode.svg</code> sem <code>viewBox="0 0 985 470"</code>, sem <code>role="img"</code> / <code>aria-label</code> / <code>&lt;title&gt;</code>, e ASCII art (~5.760 chars) sem <code>aria-hidden="true"</code>.<br />
+              • Fallback monospace no Linux estoura ~5px da largura (<code>600px &gt; 595px</code>).<br />
+              • Em <code>stats_*.svg</code>, <code>DejaVu Sans Bold 14px</code> faz os labels colidirem com valores em <code>x=220</code>; <code>langs_*.svg</code> usa <code>11px</code> (&lt; piso <code>12px</code>).<br />
+              • Cards sem borda hairline 1px contra <code>#0d1117</code> (1.09:1) e <code>#ffffff</code> (1.06:1).
+            </td>
+            <td>Adicionar <code>viewBox</code>, <code>aria-hidden="true"</code> na ASCII art e nos 4 ícones decorativos, largura de coluna/alinhamento à direita com <code>tabular-nums</code> em <code>stats_*.svg</code>, fonte &gt;= 12px e hairline sutil de borda.</td>
+          </tr>
+          <tr>
+            <td><span class="badge info">MÉDIO UX</span></td>
+            <td><code>README.md:1-72</code> &amp; <code>build_svgs.py</code> / <code>profile_cards.py</code></td>
+            <td>
+              • <strong>Dados divergentes na mesma tela:</strong> Neofetch mostra <code>Commits: 167</code> enquanto GitHub Stats mostra <code>Total Commits (last year): 179</code>.<br />
+              • Link herói aponta para o próprio repositório; e-mail e stack estão presos dentro de imagens (não copiáveis/clicáveis); heading começa em <code>###</code> pulando <code>h1</code>/<code>h2</code>.<br />
+              • Temas duplicados entre <code>THEMES</code> e <code>CARD_THEMES</code> sem fonte única.
+            </td>
+            <td>Explicitar rótulos consistentes (ex: <code>All-Time Commits</code> vs <code>Last Year</code>), adicionar bloco Markdown conciso com links clicáveis/copiáveis e badges de contato, corrigir hierarquia de headings e centralizar paletas em um módulo/arquivo de tokens compartilhado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. Plano Sugerido de Execução (Fases Modulares)</h2>
+      <details open>
+        <summary>Etapas Concluídas (Todas as 4 Fases Aplicadas)</summary>
+        <ul>
+          <li><strong>Fase 1 — Segurança &amp; CI [CONCLUÍDA]:</strong> Actions fixadas por SHA em <code>pacman.yaml</code> e <code>build.yaml</code>, <code>ACCESS_TOKEN</code> removido do Pac-Man, <code>timeout-minutes: 10</code>, dependências pinadas em <code>cache/requirements.txt</code> + <code>pyproject.toml</code>, <code>XMLParser</code> sem entidades/rede, iteração segura sem XPath dinâmico e escape de URL/atributos.</li>
+          <li><strong>Fase 2 — Refatoração do Motor &amp; Cache [CONCLUÍDA]:</strong> <code>cache_builder</code> indexado por hash sem wipe, loops iterativos no lugar de recursão, remoção de monkey-patching e código morto (<code>ARCHIVE_*</code>), compartilhamento de <code>followers</code> entre <code>today.py</code> e <code>profile_cards.py</code>, formatador compacto unificado (correção <code>999_990 -&gt; 1M</code>), fuso <code>America/Sao_Paulo</code> e CLI (<code>--check</code>/<code>--dry-run</code>).</li>
+          <li><strong>Fase 3 — UI/UX, Acessibilidade &amp; Tokens [CONCLUÍDA]:</strong> <code>profile_theme.py</code> + <code>docs/DESIGN.md</code> como fonte única; contraste <code>.cc</code> corrigido para WCAG AA (&gt;= 4.5:1), swatches de linguagem &gt;= 3.0:1, <code>viewBox</code> + <code>aria-hidden</code> + hairline nos 6 SVGs, colisão resolvida em <code>stats_*.svg</code> e hierarquia + contatos clicáveis no <code>README.md</code>.</li>
+          <li><strong>Fase 4 — Testes &amp; Auditoria [CONCLUÍDA]:</strong> Criado <code>tests/test_security_and_reliability.py</code> (54/54 testes em <code>unittest</code> aprovados), <code>scripts/build_svgs.py --check</code> aprovado e estágio Git limpo via <code>git diff --cached --check</code>.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Escopo para sua escolha antes de editar qualquer arquivo</summary>
+        <div class="checklist">
+          <label><input type="checkbox" data-ds="p1" checked /> Aplicar Fase 1 (Segurança / CI SHA pinning / XML hardening)?</label>
+          <label><input type="checkbox" data-ds="p2" checked /> Aplicar Fase 2 (Cache por hash, loop iterativo, desacoplar <code>today.py</code> e <code>generate_readme.py</code>)?</label>
+          <label><input type="checkbox" data-ds="p3" checked /> Aplicar Fase 3 (Contraste WCAG, <code>viewBox</code>/acessibilidade, colisão <code>stats_*.svg</code>, tokens centralizados)?</label>
+          <label><input type="checkbox" data-ds="p4" checked /> Aplicar Fase 4 (Novos testes + <code>ruff</code>/<code>mypy</code> no workflow)?</label>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds_audit_theme");
+      if (saved === "light") root.setAttribute("data-theme", "light");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "" : "light";
+        if (next) root.setAttribute("data-theme", "light");
+        else root.removeAttribute("data-theme");
+        localStorage.setItem("ds_audit_theme", next || "dark");
+      });
+      document.querySelectorAll("[data-ds]").forEach((cb) => {
+        const key = "ds_check_" + cb.dataset.ds;
+        const stored = localStorage.getItem(key);
+        if (stored !== null) cb.checked = stored === "true";
+        cb.addEventListener("change", () => localStorage.setItem(key, String(cb.checked)));
+      });
+    })();
+  </script>
+</body>
+</html>

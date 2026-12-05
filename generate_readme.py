@@ -11,6 +11,10 @@ repository names, hashes, commit counts, and per-repository LOC never enter the
 public Git history.
 """
 
+import argparse
+import re
+from urllib.parse import quote
+
 import requests
 
 import profile_cards
@@ -18,6 +22,7 @@ import today
 
 PUBLIC_REPOSITORIES_URL = "https://api.github.com/users/{username}/repos"
 PUBLIC_PAGE_SIZE = 100
+GITHUB_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 LEGACY_PROFILE_BOT_NAME = "Vikbg/GitHub-Actions-Bot"
 _PUBLIC_STATS_CACHE = None
 _PRIVATE_COMMIT_COUNT = 0
@@ -25,21 +30,36 @@ _PRIVATE_CONTRIBUTED_REPO_COUNT = 0
 _ORIGINAL_COMMIT_COUNTER = today.commit_counter
 
 
+def _validate_github_username(username):
+    """Validate and URL-encode a GitHub login before interpolating into REST URLs."""
+    if not isinstance(username, str) or not GITHUB_USERNAME_RE.fullmatch(username):
+        raise ValueError(f"Invalid GitHub username: {username!r}")
+    return quote(username, safe="")
+
+
 def _fetch_public_repositories_page(username, page, headers):
-    """Fetch one page of public owner repositories, retrying transient 5xx responses."""
+    """Fetch one page of public owner repositories, retrying transient errors."""
+    safe_user = _validate_github_username(username)
+    url = PUBLIC_REPOSITORIES_URL.format(username=safe_user)
+    response = None
     for attempt in range(2):
-        response = requests.get(
-            PUBLIC_REPOSITORIES_URL.format(username=username),
-            params={
-                "type": "owner",
-                "sort": "full_name",
-                "direction": "asc",
-                "per_page": PUBLIC_PAGE_SIZE,
-                "page": page,
-            },
-            headers=headers,
-            timeout=30,
-        )
+        try:
+            response = requests.get(
+                url,
+                params={
+                    "type": "owner",
+                    "sort": "full_name",
+                    "direction": "asc",
+                    "per_page": PUBLIC_PAGE_SIZE,
+                    "page": page,
+                },
+                headers=headers,
+                timeout=30,
+            )
+        except requests.RequestException as error:
+            if attempt == 0:
+                continue
+            raise RuntimeError(f"public_repository_stats request failed: {error}") from error
         if response.status_code < 500 or attempt == 1:
             return response
     return response
@@ -55,7 +75,7 @@ def public_repository_stats(username):
     base_headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "Vikbg-profile-readme",
+        "User-Agent": "diogoslsceno-profile-readme",
     }
     auth_headers = {**base_headers, **today.HEADERS} if today.HEADERS else base_headers
 
@@ -66,21 +86,19 @@ def public_repository_stats(username):
     while True:
         response = _fetch_public_repositories_page(username, page, auth_headers)
         if response.status_code in (401, 403) and auth_headers is not base_headers:
-            # Fall back to unauthenticated requests if a scoped token cannot call /users/{user}/repos.
             auth_headers = base_headers
             response = _fetch_public_repositories_page(username, page, base_headers)
 
         if response.status_code != 200:
+            snippet = (response.text or "")[:300]
             raise RuntimeError(
-                "public_repository_stats failed with status "
-                f"{response.status_code}: {response.text}"
+                f"public_repository_stats failed with status {response.status_code}: {snippet}"
             )
 
         repositories = response.json()
         if not isinstance(repositories, list):
             raise RuntimeError(
-                "public_repository_stats returned an unexpected response: "
-                f"{repositories}"
+                f"public_repository_stats returned an unexpected response: {repositories}"
             )
 
         repository_count += len(repositories)
@@ -140,6 +158,21 @@ def is_legacy_profile_generator_commit(owner, repo_name, commit):
     return profile_repository and author.get("name") == LEGACY_PROFILE_BOT_NAME
 
 
+def _accumulate_public_history_page(owner, repo_name, history, addition_total, deletion_total, my_commits):
+    for edge in history["edges"]:
+        commit = edge["node"]
+        author = commit.get("author") or {}
+        user = author.get("user") or {}
+        if user.get("id") != today.OWNER_ID:
+            continue
+        if is_legacy_profile_generator_commit(owner, repo_name, commit):
+            continue
+        my_commits += 1
+        addition_total += commit["additions"]
+        deletion_total += commit["deletions"]
+    return addition_total, deletion_total, my_commits
+
+
 def actions_safe_public_loc_counter_one_repo(
     owner,
     repo_name,
@@ -150,20 +183,10 @@ def actions_safe_public_loc_counter_one_repo(
     deletion_total,
     my_commits,
 ):
-    """Count one public history page while excluding legacy generator commits."""
-    for edge in history["edges"]:
-        commit = edge["node"]
-        author = commit.get("author") or {}
-        user = author.get("user") or {}
-        if user.get("id") != today.OWNER_ID:
-            continue
-        if is_legacy_profile_generator_commit(owner, repo_name, commit):
-            continue
-
-        my_commits += 1
-        addition_total += commit["additions"]
-        deletion_total += commit["deletions"]
-
+    """Count one pre-fetched public history page while excluding legacy generator commits."""
+    addition_total, deletion_total, my_commits = _accumulate_public_history_page(
+        owner, repo_name, history, addition_total, deletion_total, my_commits
+    )
     if not history["pageInfo"]["hasNextPage"]:
         return addition_total, deletion_total, my_commits
 
@@ -179,6 +202,91 @@ def actions_safe_public_loc_counter_one_repo(
     )
 
 
+def _iter_author_repo_loc(
+    operation_name,
+    owner,
+    repo_name,
+    cursor=None,
+    addition_total=0,
+    deletion_total=0,
+    my_commits=0,
+    exclude_legacy_bot=False,
+    partial_cache=None,
+):
+    """Iteratively accumulate author-filtered additions/deletions/commits for one repo."""
+    include_author_name = "name\n" if exclude_legacy_bot else ""
+    query = f"""
+    query ($repo_name: String!, $owner: String!, $cursor: String, $author_id: ID!) {{
+        repository(name: $repo_name, owner: $owner) {{
+            defaultBranchRef {{
+                target {{
+                    ... on Commit {{
+                        history(first: 100, after: $cursor, author: {{id: $author_id}}) {{
+                            edges {{
+                                node {{
+                                    ... on Commit {{
+                                        author {{
+                                            {include_author_name}user {{
+                                                id
+                                            }}
+                                        }}
+                                        deletions
+                                        additions
+                                    }}
+                                }}
+                            }}
+                            pageInfo {{
+                                endCursor
+                                hasNextPage
+                            }}
+                        }}
+                    }}
+                }}
+            }}
+        }}
+    }}"""
+
+    current_cursor = cursor
+    while True:
+        today.query_count("recursive_loc")
+        data = today.graphql_request(
+            operation_name,
+            query,
+            {
+                "repo_name": repo_name,
+                "owner": owner,
+                "cursor": current_cursor,
+                "author_id": today.OWNER_ID,
+            },
+            partial_cache=partial_cache,
+        )
+        repository = data.get("repository")
+        if repository is None:
+            return addition_total, deletion_total, my_commits
+        branch = repository.get("defaultBranchRef")
+        if branch is None:
+            return addition_total, deletion_total, my_commits
+
+        history = branch["target"]["history"]
+        addition_total, deletion_total, my_commits = _accumulate_public_history_page(
+            owner,
+            repo_name,
+            history,
+            addition_total,
+            deletion_total,
+            my_commits,
+        ) if exclude_legacy_bot else today._accumulate_history_page(
+            history,
+            addition_total,
+            deletion_total,
+            my_commits,
+        )
+
+        if not history["pageInfo"]["hasNextPage"]:
+            return addition_total, deletion_total, my_commits
+        current_cursor = history["pageInfo"]["endCursor"]
+
+
 def actions_safe_public_recursive_loc(
     owner,
     repo_name,
@@ -189,67 +297,17 @@ def actions_safe_public_recursive_loc(
     my_commits=0,
     cursor=None,
 ):
-    """Scan only the profile user's commits for one public repository."""
-    today.query_count("recursive_loc")
-    query = """
-    query ($repo_name: String!, $owner: String!, $cursor: String, $author_id: ID!) {
-        repository(name: $repo_name, owner: $owner) {
-            defaultBranchRef {
-                target {
-                    ... on Commit {
-                        history(first: 100, after: $cursor, author: {id: $author_id}) {
-                            edges {
-                                node {
-                                    ... on Commit {
-                                        author {
-                                            name
-                                            user {
-                                                id
-                                            }
-                                        }
-                                        deletions
-                                        additions
-                                    }
-                                }
-                            }
-                            pageInfo {
-                                endCursor
-                                hasNextPage
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }"""
-    data = today.graphql_request(
+    """Scan only the profile user's commits for one public repository (iterative)."""
+    return _iter_author_repo_loc(
         "actions_safe_public_recursive_loc",
-        query,
-        {
-            "repo_name": repo_name,
-            "owner": owner,
-            "cursor": cursor,
-            "author_id": today.OWNER_ID,
-        },
-        partial_cache=(cache_rows, cache_header),
-    )
-    repository = data.get("repository")
-    if repository is None:
-        return addition_total, deletion_total, my_commits
-
-    branch = repository.get("defaultBranchRef")
-    if branch is None:
-        return addition_total, deletion_total, my_commits
-
-    return actions_safe_public_loc_counter_one_repo(
         owner,
         repo_name,
-        cache_rows,
-        cache_header,
-        branch["target"]["history"],
-        addition_total,
-        deletion_total,
-        my_commits,
+        cursor=cursor,
+        addition_total=addition_total,
+        deletion_total=deletion_total,
+        my_commits=my_commits,
+        exclude_legacy_bot=True,
+        partial_cache=(cache_rows, cache_header),
     )
 
 
@@ -261,76 +319,17 @@ def uncached_private_repo_loc(
     deletion_total=0,
     my_commits=0,
 ):
-    """Count one private repository without persisting repository metadata."""
-    today.query_count("recursive_loc")
-    query = """
-    query ($repo_name: String!, $owner: String!, $cursor: String, $author_id: ID!) {
-        repository(name: $repo_name, owner: $owner) {
-            defaultBranchRef {
-                target {
-                    ... on Commit {
-                        history(first: 100, after: $cursor, author: {id: $author_id}) {
-                            edges {
-                                node {
-                                    ... on Commit {
-                                        author {
-                                            user {
-                                                id
-                                            }
-                                        }
-                                        deletions
-                                        additions
-                                    }
-                                }
-                            }
-                            pageInfo {
-                                endCursor
-                                hasNextPage
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }"""
-    data = today.graphql_request(
+    """Count one private repository in memory without persisting repository metadata."""
+    return _iter_author_repo_loc(
         "uncached_private_repo_loc",
-        query,
-        {
-            "repo_name": repo_name,
-            "owner": owner,
-            "cursor": cursor,
-            "author_id": today.OWNER_ID,
-        },
-    )
-    repository = data.get("repository")
-    if repository is None:
-        return addition_total, deletion_total, my_commits
-
-    branch = repository.get("defaultBranchRef")
-    if branch is None:
-        return addition_total, deletion_total, my_commits
-
-    history = branch["target"]["history"]
-    for edge in history["edges"]:
-        commit = edge["node"]
-        author = commit.get("author") or {}
-        user = author.get("user") or {}
-        if user.get("id") == today.OWNER_ID:
-            my_commits += 1
-            addition_total += commit["additions"]
-            deletion_total += commit["deletions"]
-
-    if not history["pageInfo"]["hasNextPage"]:
-        return addition_total, deletion_total, my_commits
-
-    return uncached_private_repo_loc(
         owner,
         repo_name,
-        history["pageInfo"]["endCursor"],
-        addition_total,
-        deletion_total,
-        my_commits,
+        cursor=cursor,
+        addition_total=addition_total,
+        deletion_total=deletion_total,
+        my_commits=my_commits,
+        exclude_legacy_bot=False,
+        partial_cache=None,
     )
 
 
@@ -383,21 +382,24 @@ def private_safe_loc_query(owner_affiliation, comment_size=0, force_cache=False)
                 "author_id": today.OWNER_ID,
             },
         )
-        repositories = data["user"]["repositories"]
+        user = data.get("user") if isinstance(data, dict) else None
+        if user is None:
+            raise RuntimeError(f"private_safe_loc_query: GitHub user '{today.USER_NAME}' inaccessible.")
+        repositories = user["repositories"]
         edges.extend(repositories["edges"])
-
         if not repositories["pageInfo"]["hasNextPage"]:
             break
         cursor = repositories["pageInfo"]["endCursor"]
 
-    public_edges = [
-        edge for edge in edges if not edge["node"].get("isPrivate", False)
-    ]
-    private_edges = [
-        edge for edge in edges if edge["node"].get("isPrivate", False)
-    ]
+    public_edges = [edge for edge in edges if not edge["node"].get("isPrivate", False)]
+    private_edges = [edge for edge in edges if edge["node"].get("isPrivate", False)]
 
-    public_loc = today.cache_builder(public_edges, comment_size, force_cache)
+    public_loc = today.cache_builder(
+        public_edges,
+        comment_size,
+        force_cache,
+        repo_loc_fn=actions_safe_public_recursive_loc,
+    )
     private_additions = 0
     private_deletions = 0
 
@@ -429,14 +431,23 @@ def actions_safe_commit_counter(comment_size):
     return _ORIGINAL_COMMIT_COUNTER(comment_size) + _PRIVATE_COMMIT_COUNT
 
 
-def main():
-    today.graph_repos_stars = actions_safe_repo_stats
-    today.loc_query = private_safe_loc_query
-    today.recursive_loc = actions_safe_public_recursive_loc
-    today.loc_counter_one_repo = actions_safe_public_loc_counter_one_repo
-    today.commit_counter = actions_safe_commit_counter
-    today.main()
-    profile_cards.update_extra_cards()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Generate GitHub profile SVG stats and cards.")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Compute stats without modifying SVG files on disk.",
+    )
+    args = parser.parse_args(argv)
+
+    summary = today.run_profile_update(
+        repo_stats_fn=actions_safe_repo_stats,
+        loc_query_fn=private_safe_loc_query,
+        commit_counter_fn=actions_safe_commit_counter,
+        dry_run=args.dry_run,
+    )
+    if not args.dry_run:
+        profile_cards.update_extra_cards(followers_total=summary["followers"])
 
 
 if __name__ == "__main__":

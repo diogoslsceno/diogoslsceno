@@ -1,51 +1,38 @@
 """Generate GitHub Stats and Most Used Languages SVG cards locally.
 
-Replaces external hosted SVG dependencies (such as github-readme-stats.vercel.app)
-with deterministic, theme-matched SVGs generated right inside the repository.
-Private repository data is aggregated in memory only and never persisted to disk.
+Replaces external hosted SVG dependencies with deterministic, WCAG-checked
+theme-matched SVGs generated directly inside the repository. Private
+repository data is aggregated in memory only and never persisted to disk.
 """
 
 import html
 import math
 from pathlib import Path
 
+import profile_theme
 import today
 
-STATS_WIDTH = 467
+STATS_WIDTH = 490
 STATS_HEIGHT = 140
-LANGS_WIDTH = 300
+LANGS_WIDTH = 330
 LANGS_HEIGHT = 140
 
 HIDDEN_LANGUAGES = frozenset({"jupyter notebook", "html"})
 
 CARD_THEMES = {
-    "light": {
-        "bg": "#f6f8fa",
-        "title": "#953800",
-        "icon": "#0a3069",
-        "text": "#24292f",
-        "ring": "#953800",
-    },
-    "dark": {
-        "bg": "#161b22",
-        "title": "#ffa657",
-        "icon": "#a5d6ff",
-        "text": "#c9d1d9",
-        "ring": "#ffa657",
-    },
+    theme_name: {
+        "bg": tokens["bg"],
+        "border": tokens["border"],
+        "title": tokens["title"],
+        "icon": tokens["icon"],
+        "text": tokens["text"],
+        "value": tokens["value"],
+        "ring": tokens["ring"],
+    }
+    for theme_name, tokens in profile_theme.THEMES.items()
 }
 
-DEFAULT_LANGUAGE_COLORS = {
-    "Python": "#3572A5",
-    "TypeScript": "#3178c6",
-    "C": "#555555",
-    "JavaScript": "#f1e05a",
-    "PHP": "#4F5D95",
-    "Java": "#b07219",
-    "Shell": "#89e051",
-    "CSS": "#663399",
-    "SCSS": "#c6538c",
-}
+DEFAULT_LANGUAGE_COLORS = profile_theme.DEFAULT_LANGUAGE_COLORS
 
 # 16x16 Octicon paths matching the four GitHub Stats rows.
 ICON_PATHS = {
@@ -81,15 +68,12 @@ ICON_PATHS = {
 
 def format_compact_stat(value):
     """Format an integer for the stats card (e.g. 1500 -> '1.5k')."""
-    if value >= 1_000_000:
-        return f"{value / 1_000_000:.1f}".rstrip("0").rstrip(".") + "M"
-    if value >= 1_000:
-        return f"{value / 1_000:.1f}".rstrip("0").rstrip(".") + "k"
-    return str(value)
+    return today.format_compact_number(value, suffix_k="k", million_decimals=1, k_decimals=1)
 
 
 def calculate_rank(commits, prs, issues, reviews, stars, followers):
     """Return (grade, percentile) using github-readme-stats's rank curve."""
+
     def exp_cdf(x):
         return 1.0 - (2.0 ** (-x))
 
@@ -116,7 +100,26 @@ def calculate_rank(commits, prs, issues, reviews, stars, followers):
     return "C", percentile
 
 
-def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
+def _allocate_percentages(items):
+    """Allocate rounded 2-decimal percentages summing exactly to 100.00 using Hamilton method."""
+    total = sum(size for _, size in items)
+    if total <= 0:
+        return [0.0 for _ in items]
+
+    raw_basis_points = [(size * 10_000.0) / total for _, size in items]
+    floored = [math.floor(val) for val in raw_basis_points]
+    remainder = 10_000 - sum(floored)
+
+    order = sorted(
+        range(len(items)),
+        key=lambda i: (-(raw_basis_points[i] - floored[i]), i),
+    )
+    for idx in order[:remainder]:
+        floored[idx] += 1
+    return [bp / 100.0 for bp in floored]
+
+
+def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES, followers_total=None):
     """Fetch activity metrics and aggregated non-fork language byte totals via GraphQL."""
     summary_query = """
     query ($login: String!) {
@@ -141,7 +144,9 @@ def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
     summary_data = today.graphql_request(
         "fetch_card_stats_summary", summary_query, {"login": username}
     )
-    user = summary_data["user"]
+    user = summary_data.get("user") if isinstance(summary_data, dict) else None
+    if user is None:
+        raise RuntimeError(f"fetch_card_stats: GitHub user '{username}' not found or inaccessible.")
     contrib = user["contributionsCollection"]
 
     repos_query = """
@@ -178,7 +183,10 @@ def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
             repos_query,
             {"login": username, "cursor": cursor},
         )
-        repos_conn = repo_data["user"]["repositories"]
+        repo_user = repo_data.get("user") if isinstance(repo_data, dict) else None
+        if repo_user is None:
+            raise RuntimeError(f"fetch_card_stats_repos: user '{username}' inaccessible.")
+        repos_conn = repo_user["repositories"]
         for repo in repos_conn["nodes"]:
             total_stars += int(repo.get("stargazerCount") or 0)
             for edge in repo["languages"]["edges"]:
@@ -188,7 +196,11 @@ def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
                 size = int(edge["size"])
                 lang_totals[name] = lang_totals.get(name, 0) + size
                 if name not in lang_colors:
-                    lang_colors[name] = edge["node"].get("color") or DEFAULT_LANGUAGE_COLORS.get(name, "#858585")
+                    raw_color = edge["node"].get("color")
+                    fallback_color = DEFAULT_LANGUAGE_COLORS.get(name, "#858585")
+                    lang_colors[name] = profile_theme.sanitize_hex_color(
+                        raw_color, fallback=fallback_color
+                    )
 
         if not repos_conn["pageInfo"]["hasNextPage"]:
             break
@@ -201,18 +213,22 @@ def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
     issues_total = int(user["issues"]["totalCount"])
     contributed_to = int(contrib["totalRepositoriesWithContributedCommits"])
     reviews_total = int(contrib["totalPullRequestReviewContributions"])
-    followers_total = int(user["followers"]["totalCount"])
+    resolved_followers = (
+        int(user["followers"]["totalCount"])
+        if followers_total is None
+        else int(followers_total)
+    )
 
     top_languages = sorted(lang_totals.items(), key=lambda item: (-item[1], item[0]))[:4]
-    total_lang_bytes = sum(size for _, size in top_languages)
+    pcts = _allocate_percentages(top_languages)
     languages = [
         {
             "name": name,
             "size": size,
-            "pct": (100.0 * size / total_lang_bytes) if total_lang_bytes > 0 else 0.0,
+            "pct": pct,
             "color": lang_colors.get(name, "#858585"),
         }
-        for name, size in top_languages
+        for (name, size), pct in zip(top_languages, pcts)
     ]
 
     return {
@@ -222,13 +238,13 @@ def fetch_card_stats(username, hidden_languages=HIDDEN_LANGUAGES):
         "contributed_to": contributed_to,
         "reviews": reviews_total,
         "stars": total_stars,
-        "followers": followers_total,
+        "followers": resolved_followers,
         "languages": languages,
     }
 
 
 def render_stats_svg(theme_name, stats):
-    """Render the 467x140 GitHub Stats card matching the repository theme."""
+    """Render the 490x140 GitHub Stats card matching the repository theme."""
     t = CARD_THEMES[theme_name]
     grade, percentile = calculate_rank(
         stats["commits"],
@@ -244,10 +260,10 @@ def render_stats_svg(theme_name, stats):
     dash_offset = circumference * (1.0 - progress)
 
     rows = [
-        ("commits", "Total Commits (last year):", format_compact_stat(stats["commits"])),
+        ("commits", "Commits (12 mo):", format_compact_stat(stats["commits"])),
         ("prs", "Total PRs:", format_compact_stat(stats["prs"])),
         ("issues", "Total Issues:", format_compact_stat(stats["issues"])),
-        ("contributed", "Contributed to (last year):", format_compact_stat(stats["contributed_to"])),
+        ("contributed", "Contributed to (12 mo):", format_compact_stat(stats["contributed_to"])),
     ]
 
     row_parts = []
@@ -255,28 +271,36 @@ def render_stats_svg(theme_name, stats):
         y = 21 + idx * 25
         row_parts.append(
             f'  <g transform="translate(25, {y})">\n'
-            f'    <svg x="0" y="0" width="16" height="16" viewBox="0 0 16 16" fill="{t["icon"]}">'
+            f'    <svg x="0" y="0" width="16" height="16" viewBox="0 0 16 16" '
+            f'fill="{t["icon"]}" aria-hidden="true">'
             f'<path d="{ICON_PATHS[icon_key]}"/></svg>\n'
-            f'    <text x="25" y="12.5" class="stat bold">{html.escape(label)}</text>\n'
-            f'    <text x="220" y="12.5" class="stat bold">{html.escape(value)}</text>\n'
+            f'    <text x="25" y="12.5" class="stat-label">{html.escape(label)}</text>\n'
+            f'    <text x="290" y="12.5" text-anchor="end" class="stat-value">'
+            f'{html.escape(value)}</text>\n'
             f'  </g>'
         )
 
+    summary_text = ", ".join(f"{label} {val}" for _, label, val in rows)
+    aria = f"GitHub Stats, Rank: {grade} ({summary_text})"
+
     return (
-        f'<svg width="{STATS_WIDTH}" height="{STATS_HEIGHT}" viewBox="0 0 {STATS_WIDTH} {STATS_HEIGHT}" '
+        f'<svg width="{STATS_WIDTH}" height="{STATS_HEIGHT}" '
+        f'viewBox="0 0 {STATS_WIDTH} {STATS_HEIGHT}" '
         f'fill="none" xmlns="http://www.w3.org/2000/svg" role="img" '
-        f'aria-label="GitHub Stats, Rank: {html.escape(grade)}">\n'
+        f'aria-label="{html.escape(aria, quote=True)}">\n'
+        f'  <title>{html.escape(aria)}</title>\n'
         f'  <style>\n'
-        f'    .stat {{ font: 600 14px "Segoe UI", Ubuntu, "Helvetica Neue", Sans-Serif; fill: {t["text"]}; }}\n'
-        f'    .bold {{ font-weight: 700; }}\n'
-        f'    .rank-text {{ font: 800 24px "Segoe UI", Ubuntu, Sans-Serif; fill: {t["text"]}; }}\n'
+        f'    .stat-label {{ font: 600 14px "Segoe UI", Ubuntu, "Helvetica Neue", Sans-Serif; fill: {t["text"]}; }}\n'
+        f'    .stat-value {{ font: 700 14px "Segoe UI", Ubuntu, "Helvetica Neue", Sans-Serif; font-variant-numeric: tabular-nums; fill: {t["value"]}; }}\n'
+        f'    .rank-text {{ font: 700 24px "Segoe UI", Ubuntu, Sans-Serif; fill: {t["text"]}; }}\n'
         f'  </style>\n'
-        f'  <rect width="{STATS_WIDTH}" height="{STATS_HEIGHT}" rx="15" fill="{t["bg"]}"/>\n'
+        f'  <rect x="0.5" y="0.5" width="{STATS_WIDTH - 1}" height="{STATS_HEIGHT - 1}" rx="16" '
+        f'fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>\n'
         + "\n".join(row_parts)
         + "\n"
-        f'  <g transform="translate(390, 70)">\n'
+        f'  <g transform="translate(415, 70)">\n'
         f'    <circle cx="0" cy="0" r="{radius:g}" fill="none" stroke="{t["ring"]}" '
-        f'stroke-width="6" opacity="0.2"/>\n'
+        f'stroke-width="6" opacity="0.32"/>\n'
         f'    <circle cx="0" cy="0" r="{radius:g}" fill="none" stroke="{t["ring"]}" '
         f'stroke-width="6" stroke-linecap="round" stroke-dasharray="{circumference:.4f}" '
         f'stroke-dashoffset="{dash_offset:.4f}" transform="rotate(-90)"/>\n'
@@ -288,53 +312,76 @@ def render_stats_svg(theme_name, stats):
 
 
 def render_langs_svg(theme_name, languages):
-    """Render the 300x140 Most Used Languages compact card matching the repository theme."""
+    """Render the 330x140 Most Used Languages compact card matching the repository theme."""
     t = CARD_THEMES[theme_name]
     bar_x = 25.0
     bar_y = 48.0
-    bar_w = 250.0
+    bar_w = 280.0
     bar_h = 8.0
+    clip_id = f"lang-bar-clip-{theme_name}"
 
     bar_segments = []
     cur_x = bar_x
     for idx, lang in enumerate(languages):
-        seg_w = (bar_w - (cur_x - bar_x)) if idx == len(languages) - 1 else (bar_w * lang["pct"] / 100.0)
+        seg_w = (
+            (bar_w - (cur_x - bar_x))
+            if idx == len(languages) - 1
+            else (bar_w * lang["pct"] / 100.0)
+        )
+        swatch_color = profile_theme.accessible_swatch_color(
+            lang["color"], t["bg"], min_ratio=3.0
+        )
         bar_segments.append(
             f'    <rect x="{cur_x:.2f}" y="{bar_y:g}" width="{max(0.0, seg_w):.2f}" '
-            f'height="{bar_h:g}" fill="{html.escape(lang["color"])}"/>'
+            f'height="{bar_h:g}" fill="{html.escape(swatch_color, quote=True)}" '
+            f'stroke="{t["bg"]}" stroke-width="0.75"/>'
         )
         cur_x += seg_w
 
     legend_parts = []
+    aria_items = []
     for idx, lang in enumerate(languages[:4]):
         col = idx % 2
         row = idx // 2
-        x = 25 + col * 135
+        x = 25 + col * 150
         y = 78 + row * 25
         label = f'{lang["name"]} {lang["pct"]:.2f}%'
+        aria_items.append(label)
+        swatch_color = profile_theme.accessible_swatch_color(
+            lang["color"], t["bg"], min_ratio=3.0
+        )
         legend_parts.append(
             f'  <g transform="translate({x}, {y})">\n'
-            f'    <circle cx="5" cy="6" r="5" fill="{html.escape(lang["color"])}"/>\n'
+            f'    <circle cx="5" cy="6" r="5" fill="{html.escape(swatch_color, quote=True)}"/>\n'
             f'    <text x="15" y="10" class="lang-name">{html.escape(label)}</text>\n'
             f'  </g>'
         )
 
+    aria = (
+        f"Most Used Languages: {', '.join(aria_items)}"
+        if aria_items
+        else "Most Used Languages: no language data"
+    )
+
     return (
-        f'<svg width="{LANGS_WIDTH}" height="{LANGS_HEIGHT}" viewBox="0 0 {LANGS_WIDTH} {LANGS_HEIGHT}" '
+        f'<svg width="{LANGS_WIDTH}" height="{LANGS_HEIGHT}" '
+        f'viewBox="0 0 {LANGS_WIDTH} {LANGS_HEIGHT}" '
         f'fill="none" xmlns="http://www.w3.org/2000/svg" role="img" '
-        f'aria-label="Most Used Languages">\n'
+        f'aria-label="{html.escape(aria, quote=True)}">\n'
+        f'  <title>{html.escape(aria)}</title>\n'
         f'  <style>\n'
         f'    .header {{ font: 600 18px "Segoe UI", Ubuntu, Sans-Serif; fill: {t["title"]}; }}\n'
-        f'    .lang-name {{ font: 400 11px "Segoe UI", Ubuntu, Sans-Serif; fill: {t["text"]}; }}\n'
+        f'    .lang-name {{ font: 400 12px "Segoe UI", Ubuntu, Sans-Serif; fill: {t["text"]}; }}\n'
         f'  </style>\n'
-        f'  <rect width="{LANGS_WIDTH}" height="{LANGS_HEIGHT}" rx="15" fill="{t["bg"]}"/>\n'
+        f'  <rect x="0.5" y="0.5" width="{LANGS_WIDTH - 1}" height="{LANGS_HEIGHT - 1}" rx="16" '
+        f'fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>\n'
         f'  <text x="25" y="34" class="header">Most Used Languages</text>\n'
         f'  <defs>\n'
-        f'    <clipPath id="lang-bar-clip">\n'
+        f'    <clipPath id="{clip_id}">\n'
         f'      <rect x="{bar_x:g}" y="{bar_y:g}" width="{bar_w:g}" height="{bar_h:g}" rx="4"/>\n'
         f'    </clipPath>\n'
         f'  </defs>\n'
-        f'  <g clip-path="url(#lang-bar-clip)">\n'
+        f'  <g clip-path="url(#{clip_id})">\n'
         + "\n".join(bar_segments)
         + "\n"
         f'  </g>\n'
@@ -357,7 +404,7 @@ def write_cards(stats, base_dir=None):
     return written
 
 
-def update_extra_cards():
+def update_extra_cards(followers_total=None):
     """Fetch current stats/languages for today.USER_NAME and write all 4 extra SVGs."""
-    stats = fetch_card_stats(today.USER_NAME)
+    stats = fetch_card_stats(today.USER_NAME, followers_total=followers_total)
     return write_cards(stats)

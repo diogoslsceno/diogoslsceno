@@ -1,24 +1,30 @@
-<a href="https://github.com/diogoslsceno/diogoslsceno">
-  <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/dark_mode.svg"
-    >
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/light_mode.svg"
-    >
-    <img
-      src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/light_mode.svg"
-      alt="Diogo Sales's GitHub profile overview"
-      width="100%"
-    >
-  </picture>
-</a>
+# Diogo Sales
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/dark_mode.svg"
+  >
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/light_mode.svg"
+  >
+  <img
+    src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/light_mode.svg"
+    alt="Diogo Sales GitHub profile overview card (neofetch style)"
+    width="100%"
+  >
+</picture>
+
+<p align="center">
+  <strong>Student (UFPA)</strong> | Python, C, Java, PHP, TypeScript | Linux, Docker, Git<br>
+  <a href="mailto:diogoslsceno@gmail.com">diogoslsceno@gmail.com</a> |
+  <a href="https://github.com/diogoslsceno">github.com/diogoslsceno</a>
+</p>
 
 ---
 
-### 📊 GitHub Stats
+## GitHub Stats
 
 <p align="center">
   <picture>
@@ -32,8 +38,8 @@
     >
     <img
       src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/stats_light.svg"
-      alt="Diogo Sales's GitHub Stats"
-      width="60%"
+      alt="Diogo Sales GitHub Stats (12-month commits, PRs, issues, contributions and rank)"
+      width="59%"
     >
   </picture>
   <picture>
@@ -47,13 +53,15 @@
     >
     <img
       src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/main/langs_light.svg"
-      alt="Most Used Languages"
-      width="38%"
+      alt="Most Used Languages across non-fork repositories"
+      width="39%"
     >
   </picture>
 </p>
 
 ---
+
+## Contribution Graph
 
 <picture>
   <source
@@ -66,7 +74,7 @@
   >
   <img
     src="https://raw.githubusercontent.com/diogoslsceno/diogoslsceno/output/pacman-contribution-graph.svg"
-    alt="Pac-Man contribution graph"
+    alt="Animated Pac-Man contribution graph"
     width="100%"
   >
 </picture>
