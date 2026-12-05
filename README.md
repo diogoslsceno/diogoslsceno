@@ -1,5 +1,3 @@
-# Diogo Sales
-
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
@@ -15,12 +13,6 @@
     width="100%"
   >
 </picture>
-
-<p align="center">
-  <strong>Student (UFPA)</strong> | Python, C, Java, PHP, TypeScript | Linux, Docker, Git<br>
-  <a href="mailto:diogoslsceno@gmail.com">diogoslsceno@gmail.com</a> |
-  <a href="https://github.com/diogoslsceno">github.com/diogoslsceno</a>
-</p>
 
 ---
 
