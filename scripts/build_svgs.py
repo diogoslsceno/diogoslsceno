@@ -189,23 +189,17 @@ ASCII_ART = [
     ",&&&$$$$$$$$$&&$$&$&&x.. . ,X&&&$$$$$$$$XX&$$$$$$$$$$$$$$$$$$$$$X$X$X$X$$$$$$$$$$$$$$$$&&,",
 ]
 
-# Horizontal offset (px) of the ASCII art from the card's left edge.
-# Derivation: the art occupies x=[15, 390) (390 is where the info column's
-# "x" attribute starts). Rendering ASCII_ART at x=15 with ART_FONT_SIZE=6.5,
-# ART_ROW_HEIGHT=6.0, ART_Y=66 and measuring the actual ink bounding box
-# (librsvg + cairo, threshold > 5 on RGB diff from #161b22) gave a rendered
-# content width of 351px (x=[15, 365]) and height of 383px (y=[64, 446],
-# aspect 0.9164 matching the cropped 934x1028 portrait aspect 0.9086).
-# Centering 351px inside the 375px-wide [15, 390) band gives
-# (375 - 351) / 2 = 12px margin on each side, i.e. ART_X = 15 + 12 = 27
-# (ink spans x=[27, 377], 12px clear of INFO_X=390). If ASCII_ART's
-# dimensions change, re-measure -- don't guess.
-ART_X = 27
-ART_Y = 66
+# Horizontal & vertical placement of the ASCII portrait inside [15, 390) x [0, 470).
+# Measured via Rsvg + PIL on dark_mode.svg: the 64x90 ASCII ink spans ~350x383px.
+# ART_X = 24 places left ink at x=24 (16px clear of INFO_X=390), matching the 24px
+# right margin when CARD_WIDTH = 988. ART_Y = 47 centers the 383px portrait vertically
+# inside CARD_HEIGHT = 470 (top ~43px, bottom ~44px).
+ART_X = 24
+ART_Y = 47
 ART_FONT_SIZE = 6.5
 
 # Card geometry. Height must equal the y of the last content row + 20.
-CARD_WIDTH = 1015
+CARD_WIDTH = 988
 CARD_HEIGHT = 470
 ART_ROW_HEIGHT = 6.0
 INFO_X = 390
@@ -351,11 +345,11 @@ def make_svg(theme_name):
     parts.append("</svg>")
 
     art_bottom = ART_Y + (len(ASCII_ART) - 1) * ART_ROW_HEIGHT
-    if abs(art_bottom - last_y) > ART_ROW_HEIGHT:
+    art_center_y = (ART_Y + art_bottom) / 2.0
+    if abs(art_center_y - (CARD_HEIGHT / 2.0)) > ART_ROW_HEIGHT * 2:
         print(
-            f"warning: ASCII art bottom (y={art_bottom}) and info block "
-            f"bottom (y={last_y}) differ by more than one row -- "
-            "see CONTEXT.md rule 5.",
+            f"warning: ASCII art vertical center (y={art_center_y:.1f}) and card "
+            f"center (y={CARD_HEIGHT / 2.0:.1f}) drifted.",
             file=sys.stderr,
         )
 

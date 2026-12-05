@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1015 470" font-family="ConsolasFallback,'JetBrains Mono','DejaVu Sans Mono','Liberation Mono',Consolas,monospace" width="1015px" height="470px" font-size="16px" role="img" aria-label="Diogo Sales GitHub profile overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 470" font-family="ConsolasFallback,'JetBrains Mono','DejaVu Sans Mono','Liberation Mono',Consolas,monospace" width="988px" height="470px" font-size="16px" role="img" aria-label="Diogo Sales GitHub profile overview">
 <title>Diogo Sales - GitHub Profile</title>
 <style>
 @font-face {
@@ -16,72 +16,72 @@ size-adjust: 109%;
 .cc {fill: #57606a;}
 text, tspan {white-space: pre;}
 </style>
-<rect x="0.5" y="0.5" width="1014" height="469" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="16"/>
-<text x="27" y="66" font-size="6.5px" fill="#24292f" class="ascii" aria-hidden="true">
-<tspan x="27" y="66">                                    .,,,:;:;;;;;;;:,,,.                                   </tspan>
-<tspan x="27" y="72">                              .,:;;;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;;,.                               </tspan>
-<tspan x="27" y="78">                           ,:;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;.                             </tspan>
-<tspan x="27" y="84">                        ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;$$&amp;$&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;&amp;;,                           </tspan>
-<tspan x="27" y="90">                      ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;&amp;$$&amp;$$$&amp;&amp;$&amp;&amp;:                          </tspan>
-<tspan x="27" y="96">                    ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$&amp;$&amp;$$&amp;&amp;&amp;$$$$$$$$$$$$$$$&amp;$,                        </tspan>
-<tspan x="27" y="102">                  ,&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$$X$$$$&amp;&amp;$$$X$$&amp;$$$$$$$$&amp;&amp;.                       </tspan>
-<tspan x="27" y="108">                 :&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;$&amp;$$$XX&amp;$$&amp;$$$X$&amp;$$$$$$$$&amp;$&amp;&amp;&amp;&amp;&amp;$:                      </tspan>
-<tspan x="27" y="114">                .&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;$&amp;$$$&amp;$$$$$$$$$$X$$$$$$&amp;$&amp;$&amp;$$&amp;&amp;&amp;&amp;&amp;.                     </tspan>
-<tspan x="27" y="120">                ;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;$$$$$$$$$$$$$$$$&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;,                    </tspan>
-<tspan x="27" y="126">                ,$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;&amp;&amp;$&amp;$$&amp;$&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;X                    </tspan>
-<tspan x="27" y="132">                .x&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;&amp;$$$$$$$$$$$&amp;$&amp;$&amp;&amp;&amp;&amp;$:                   </tspan>
-<tspan x="27" y="138">                .;x$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;$$&amp;$$&amp;&amp;$&amp;&amp;$&amp;&amp;&amp;$$$$$$$$$$$$$X$X$&amp;&amp;&amp;&amp;&amp;$,                  </tspan>
-<tspan x="27" y="144">                ;+++xxxxXXXXXXxxxXxXx+xXX$$&amp;$&amp;$&amp;&amp;&amp;$&amp;$$$&amp;$XX$$$XX$X&amp;&amp;&amp;&amp;&amp;:                  </tspan>
-<tspan x="27" y="150">               ,;++;+;++++;+;+;+;++x+XxxXxXX$X$$$$$$&amp;$$$$$$XXXXXX$&amp;$&amp;&amp;&amp;;                  </tspan>
-<tspan x="27" y="156">               :;+;+;;;;::::::::::;;+++xX$XXXX$$$&amp;$$X$&amp;$XX$XX$X$X$&amp;$&amp;&amp;&amp;;                  </tspan>
-<tspan x="27" y="162">              .;;;;;:;;:;:::::::::::;;++xXXXX$$&amp;$$$$XXxX$XX$XX$$$$&amp;&amp;&amp;&amp;&amp;;                  </tspan>
-<tspan x="27" y="168">              ;;;;;:;:;:;;:;:;:::::,,+xXXXXX$$XXX$xxXxXXxXxXXXX$$$&amp;&amp;&amp;&amp;&amp;;                  </tspan>
-<tspan x="27" y="174">             :;;;;;;:;;;;;;;;;;:::::+xXXXXxX$$XXXxXxXXxXX+XXxXX$$$&amp;&amp;&amp;&amp;&amp;:                  </tspan>
-<tspan x="27" y="180">            ::;;;;::::;:;;;;;;;:::;++xxxxXXXxxxXxXxxXxXxxXXXXXXX$$&amp;$&amp;&amp;&amp;,                  </tspan>
-<tspan x="27" y="186">           ,X::::::::::;:::;;::;;++;xXxxXXxxXxxxxxxXX+XxXXXXXXXX$$$&amp;&amp;&amp;&amp;.                  </tspan>
-<tspan x="27" y="192">           .&amp;;:::::::::::;:;:;;:;;+xxxxXXxxXxxxxxxxX+XXxXXXXXXXX$$$$$&amp;&amp;                   </tspan>
-<tspan x="27" y="198">            ,$,:::,::::::::;;;;;;;++XxxxxxxxxxXxxXxXxxxxxxXXXXXX$$X$&amp;&amp;;                   </tspan>
-<tspan x="27" y="204">            .:+:;::,,,,,::::::;:;:;+xxxxxx+XxXxxxxxXxXXxxxxxxxXXXX$$&amp;&amp;,                   </tspan>
-<tspan x="27" y="210">             .X:x$$XXx+:,,,::::;;;;;;;+xxxxxxxxxxXxxxxxx+xxxxxXXXX$$&amp;;                    </tspan>
-<tspan x="27" y="216">              ;,,+XX$&amp;&amp;&amp;$+,,,::::;;:;:;;+XxxXxxxXxXXxxXxx+xxxXXXXX$&amp;&amp;:                    </tspan>
-<tspan x="27" y="222">             ,:;;+x+;::+X$$x;,::;:;:;::::xXxxxxxxxxxxXxxxxxxxXXXXX$&amp;&amp;.                    </tspan>
-<tspan x="27" y="228">            .:;+xXXXX&amp;x:,:+xXx;;;;;;;;:::;xx+xxxxxxXXXXX$$&amp;XXXX$X$&amp;&amp;:                     </tspan>
-<tspan x="27" y="234">            ,,;+xxXXxX$&amp;$x+;;+++;;:;:::::+xxXxxXXXXx++:,,:+X&amp;$X$X$&amp;&amp;.                     </tspan>
-<tspan x="27" y="240">           ,:,:;+xxxx+xxX&amp;&amp;$x+++;;:;;;:::;xxxxXXx+;;::xXXXx:;$XXX$&amp;,                      </tspan>
-<tspan x="27" y="246">          ::::::;+x+xx;;;+xXxx+++;;;;;:::;xxxXX++;;+x$$XxxXX:+$$&amp;&amp;:                       </tspan>
-<tspan x="27" y="252">         ;:::::;+;+;+xx+;:;;;;;;;;;;;;;::++xxX+:;;xXX&amp;x+:.+$+,$&amp;&amp;:                        </tspan>
-<tspan x="27" y="258">        :::::..:+X;:;;;+;;::::::;;;:;;;::xxxX+::;,.X$$X$+,;$+:&amp;&amp;:                         </tspan>
-<tspan x="27" y="264">        ,;+;;:,..+X:::::::,,:::::::;;;::;xxxX+::::.X$$X$X::x:$&amp;:                          </tspan>
-<tspan x="27" y="270">          ,$+;:::x&amp;;,,::,:::::;;;;;;;;::++xxX;,:;X+,+$XX;;;:+&amp;;                           </tspan>
-<tspan x="27" y="276">           ;X$&amp;XXXx;,,,:,::;;;;;;+;;;;::;xxxx;,;;x+:.,+XX;;+x&amp;.                           </tspan>
-<tspan x="27" y="282">           ;$&amp;&amp;$;::;,,:,:;;;;;;;;;;;;;:;xxxXX;::+,x+,,::;+++x:.                           </tspan>
-<tspan x="27" y="288">           ,;;x$&amp;Xx:,,::::;;;;;;;;;;;;;+xxXXX+:;x.;;,..;+++xx.&amp;,                          </tspan>
-<tspan x="27" y="294">            +x+;x&amp;&amp;X:,,::;;;;;;;;;;;;+XxXXXX$+;Xx.,.,:xx+++x; x&amp;;.                        </tspan>
-<tspan x="27" y="300">            :+xXXxX&amp;x,,:;;;;;;;;;;:;xXxxXXxX$+;XX++xXXx;+++x. ,&amp;&amp;&amp;.                       </tspan>
-<tspan x="27" y="306">             :;;xx$$&amp;;,::;;;;;;;:;+XxxxXXXXXX+;XxXXXxx;+++x.. ;&amp;&amp;&amp;&amp;.                      </tspan>
-<tspan x="27" y="312">              ;;;+++x+.::;;;;;;;;xXxxXXXXX$Xx+xXxxxx;;;+++,. .$&amp;&amp;&amp;&amp;&amp;.                     </tspan>
-<tspan x="27" y="318">             ;,:::;;;+,,;;;;;;;+xxXxXXxXX$Xx++xxXx+;;++++.. ,$&amp;&amp;&amp;&amp;&amp;&amp;;                     </tspan>
-<tspan x="27" y="324">            ,$..:::;+;+,::;;++xXXXxX$X$$Xx+xx+xx++;;++x;.. ,$&amp;&amp;$$&amp;&amp;&amp;&amp;;                    </tspan>
-<tspan x="27" y="330">            &amp;&amp;;..;;;+;+;:;;+xxXXXXX$$$Xxxxxxx++++;+++x;.  ;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;$&amp;;                   </tspan>
-<tspan x="27" y="336">           :&amp;&amp;&amp;x,:+x+xXx+;xxxXXX$X$XXxxXXXxx+++++++x;.  .+&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;$$&amp;;.                 </tspan>
-<tspan x="27" y="342">           &amp;&amp;&amp;&amp;&amp;$XXX&amp;&amp;&amp;&amp;&amp;XXxXX$$$XxxxXxXxxx++++++x;.. . x&amp;&amp;&amp;&amp;$$$$&amp;&amp;&amp;$$&amp;&amp;&amp;.                </tspan>
-<tspan x="27" y="348">          ,&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$XXx+xxxxxxXx++++xxxx;.. . .x&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;$$$$&amp;&amp;&amp;,               </tspan>
-<tspan x="27" y="354">          :&amp;&amp;&amp;$&amp;&amp;&amp;$&amp;&amp;x;:;;;++XX++xxxx++++++xx+:.. .  .X&amp;&amp;&amp;$$$&amp;&amp;$&amp;&amp;&amp;$X$$$$&amp;&amp;:              </tspan>
-<tspan x="27" y="360">          ;&amp;&amp;$&amp;&amp;$&amp;$&amp;&amp;. .:::+x$&amp;;.:;;;++;+xx;.. .   .x&amp;&amp;&amp;&amp;$$&amp;&amp;$$$&amp;&amp;&amp;$X$$$$$&amp;&amp;:             </tspan>
-<tspan x="27" y="366">         ,&amp;&amp;&amp;$&amp;$&amp;$&amp;&amp;$..,:,;x&amp;&amp;&amp;x,,:;;;++x;... . ..x&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;$$X$$$$$$&amp;&amp;;            </tspan>
-<tspan x="27" y="372">         ;&amp;&amp;&amp;$$&amp;$$&amp;&amp;&amp;;.,,.;$&amp;&amp;&amp;X::;;+x+; .     ,x&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;$X$$$$$$$$&amp;&amp;;           </tspan>
-<tspan x="27" y="378">        ,&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;x ..+&amp;&amp;&amp;&amp;X;;+x+:.   . .:X&amp;&amp;&amp;&amp;$&amp;$&amp;&amp;&amp;&amp;$$$$$&amp;&amp;$$$X$$$$$$$$&amp;&amp;;          </tspan>
-<tspan x="27" y="384">        ;&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;$+ .x&amp;&amp;&amp;&amp;$x+;... . . :X&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;$$$$$$$$&amp;$$$$$$$$$$$$$&amp;&amp;;         </tspan>
-<tspan x="27" y="390">       .&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;.,X&amp;&amp;$+:...   . .;$&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;$$$$$$$$$X$$$$X$$$$$$$$$$&amp;&amp;;        </tspan>
-<tspan x="27" y="396">       :&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;$;:+:....   . . ;$&amp;&amp;&amp;&amp;&amp;&amp;$$$$&amp;&amp;$$$$$$&amp;$$$$X$$$$$$$$$$$$$$$&amp;&amp;;       </tspan>
-<tspan x="27" y="402">      .&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;&amp;;.+,. .    . .  :X&amp;&amp;&amp;&amp;$&amp;$$$$$$&amp;$$$$$$$$$$$$$$$$X$$$$$$$$$$$$&amp;&amp;;      </tspan>
-<tspan x="27" y="408">      :&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;x   . .  . .x&amp;&amp;&amp;&amp;$$&amp;$$$$$$&amp;$&amp;$$$&amp;$$$$$$$$X$$$$$$$$$$$$$$$$&amp;&amp;:     </tspan>
-<tspan x="27" y="414">     ,&amp;&amp;&amp;$&amp;$$$$&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;:.  . .  ;$&amp;&amp;&amp;$$$$$$$$&amp;&amp;&amp;$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$&amp;&amp;:    </tspan>
-<tspan x="27" y="420">    ,&amp;&amp;&amp;$$$$$$&amp;&amp;&amp;&amp;&amp;$&amp;&amp;$&amp;&amp;&amp;; .   .x&amp;&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;$$$$$$$$$$$$$$X$$XX$$$$$$$$$$$$$$$$&amp;&amp;:   </tspan>
-<tspan x="27" y="426">   ;&amp;&amp;$$&amp;$$$X$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;&amp;&amp;X  . ,X&amp;&amp;&amp;$$$$$$$&amp;$$$$$$$$$$$$$$$$$$$$X$$$X$$$$$$$$X$$$$$$$&amp;&amp;,  </tspan>
-<tspan x="27" y="432">  ;&amp;&amp;$$$$$$$$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;&amp;X+. . ;&amp;&amp;&amp;&amp;$$$$$$$$&amp;$$$$$$$$$$$$$$$$$$$X$X$X$$$$$$$$$$$$$$$$$&amp;&amp;&amp;. </tspan>
-<tspan x="27" y="438"> :&amp;&amp;$$$$$$$$$&amp;&amp;&amp;$$X&amp;&amp;&amp;X:. . .x&amp;&amp;&amp;$$$$$$$$$&amp;&amp;$$$$$$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$$&amp;&amp;; </tspan>
-<tspan x="27" y="444">,&amp;&amp;&amp;$$$$$$$$$&amp;&amp;$$&amp;$&amp;&amp;x.. . ,X&amp;&amp;&amp;$$$$$$$$XX&amp;$$$$$$$$$$$$$$$$$$$$$X$X$X$X$$$$$$$$$$$$$$$$&amp;&amp;,</tspan>
+<rect x="0.5" y="0.5" width="987" height="469" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="16"/>
+<text x="24" y="47" font-size="6.5px" fill="#24292f" class="ascii" aria-hidden="true">
+<tspan x="24" y="47">                                    .,,,:;:;;;;;;;:,,,.                                   </tspan>
+<tspan x="24" y="53">                              .,:;;;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;;,.                               </tspan>
+<tspan x="24" y="59">                           ,:;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;;.                             </tspan>
+<tspan x="24" y="65">                        ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;$$&amp;$&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;&amp;;,                           </tspan>
+<tspan x="24" y="71">                      ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;&amp;$$&amp;$$$&amp;&amp;$&amp;&amp;:                          </tspan>
+<tspan x="24" y="77">                    ,;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$&amp;$&amp;$$&amp;&amp;&amp;$$$$$$$$$$$$$$$&amp;$,                        </tspan>
+<tspan x="24" y="83">                  ,&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$$X$$$$&amp;&amp;$$$X$$&amp;$$$$$$$$&amp;&amp;.                       </tspan>
+<tspan x="24" y="89">                 :&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;$&amp;$$$XX&amp;$$&amp;$$$X$&amp;$$$$$$$$&amp;$&amp;&amp;&amp;&amp;&amp;$:                      </tspan>
+<tspan x="24" y="95">                .&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;$&amp;$$$&amp;$$$$$$$$$$X$$$$$$&amp;$&amp;$&amp;$$&amp;&amp;&amp;&amp;&amp;.                     </tspan>
+<tspan x="24" y="101">                ;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;$$$$$$$$$$$$$$$$&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;,                    </tspan>
+<tspan x="24" y="107">                ,$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;&amp;&amp;$&amp;$$&amp;$&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;X                    </tspan>
+<tspan x="24" y="113">                .x&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;&amp;$$$$$$$$$$$&amp;$&amp;$&amp;&amp;&amp;&amp;$:                   </tspan>
+<tspan x="24" y="119">                .;x$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;$$&amp;$$&amp;&amp;$&amp;&amp;$&amp;&amp;&amp;$$$$$$$$$$$$$X$X$&amp;&amp;&amp;&amp;&amp;$,                  </tspan>
+<tspan x="24" y="125">                ;+++xxxxXXXXXXxxxXxXx+xXX$$&amp;$&amp;$&amp;&amp;&amp;$&amp;$$$&amp;$XX$$$XX$X&amp;&amp;&amp;&amp;&amp;:                  </tspan>
+<tspan x="24" y="131">               ,;++;+;++++;+;+;+;++x+XxxXxXX$X$$$$$$&amp;$$$$$$XXXXXX$&amp;$&amp;&amp;&amp;;                  </tspan>
+<tspan x="24" y="137">               :;+;+;;;;::::::::::;;+++xX$XXXX$$$&amp;$$X$&amp;$XX$XX$X$X$&amp;$&amp;&amp;&amp;;                  </tspan>
+<tspan x="24" y="143">              .;;;;;:;;:;:::::::::::;;++xXXXX$$&amp;$$$$XXxX$XX$XX$$$$&amp;&amp;&amp;&amp;&amp;;                  </tspan>
+<tspan x="24" y="149">              ;;;;;:;:;:;;:;:;:::::,,+xXXXXX$$XXX$xxXxXXxXxXXXX$$$&amp;&amp;&amp;&amp;&amp;;                  </tspan>
+<tspan x="24" y="155">             :;;;;;;:;;;;;;;;;;:::::+xXXXXxX$$XXXxXxXXxXX+XXxXX$$$&amp;&amp;&amp;&amp;&amp;:                  </tspan>
+<tspan x="24" y="161">            ::;;;;::::;:;;;;;;;:::;++xxxxXXXxxxXxXxxXxXxxXXXXXXX$$&amp;$&amp;&amp;&amp;,                  </tspan>
+<tspan x="24" y="167">           ,X::::::::::;:::;;::;;++;xXxxXXxxXxxxxxxXX+XxXXXXXXXX$$$&amp;&amp;&amp;&amp;.                  </tspan>
+<tspan x="24" y="173">           .&amp;;:::::::::::;:;:;;:;;+xxxxXXxxXxxxxxxxX+XXxXXXXXXXX$$$$$&amp;&amp;                   </tspan>
+<tspan x="24" y="179">            ,$,:::,::::::::;;;;;;;++XxxxxxxxxxXxxXxXxxxxxxXXXXXX$$X$&amp;&amp;;                   </tspan>
+<tspan x="24" y="185">            .:+:;::,,,,,::::::;:;:;+xxxxxx+XxXxxxxxXxXXxxxxxxxXXXX$$&amp;&amp;,                   </tspan>
+<tspan x="24" y="191">             .X:x$$XXx+:,,,::::;;;;;;;+xxxxxxxxxxXxxxxxx+xxxxxXXXX$$&amp;;                    </tspan>
+<tspan x="24" y="197">              ;,,+XX$&amp;&amp;&amp;$+,,,::::;;:;:;;+XxxXxxxXxXXxxXxx+xxxXXXXX$&amp;&amp;:                    </tspan>
+<tspan x="24" y="203">             ,:;;+x+;::+X$$x;,::;:;:;::::xXxxxxxxxxxxXxxxxxxxXXXXX$&amp;&amp;.                    </tspan>
+<tspan x="24" y="209">            .:;+xXXXX&amp;x:,:+xXx;;;;;;;;:::;xx+xxxxxxXXXXX$$&amp;XXXX$X$&amp;&amp;:                     </tspan>
+<tspan x="24" y="215">            ,,;+xxXXxX$&amp;$x+;;+++;;:;:::::+xxXxxXXXXx++:,,:+X&amp;$X$X$&amp;&amp;.                     </tspan>
+<tspan x="24" y="221">           ,:,:;+xxxx+xxX&amp;&amp;$x+++;;:;;;:::;xxxxXXx+;;::xXXXx:;$XXX$&amp;,                      </tspan>
+<tspan x="24" y="227">          ::::::;+x+xx;;;+xXxx+++;;;;;:::;xxxXX++;;+x$$XxxXX:+$$&amp;&amp;:                       </tspan>
+<tspan x="24" y="233">         ;:::::;+;+;+xx+;:;;;;;;;;;;;;;::++xxX+:;;xXX&amp;x+:.+$+,$&amp;&amp;:                        </tspan>
+<tspan x="24" y="239">        :::::..:+X;:;;;+;;::::::;;;:;;;::xxxX+::;,.X$$X$+,;$+:&amp;&amp;:                         </tspan>
+<tspan x="24" y="245">        ,;+;;:,..+X:::::::,,:::::::;;;::;xxxX+::::.X$$X$X::x:$&amp;:                          </tspan>
+<tspan x="24" y="251">          ,$+;:::x&amp;;,,::,:::::;;;;;;;;::++xxX;,:;X+,+$XX;;;:+&amp;;                           </tspan>
+<tspan x="24" y="257">           ;X$&amp;XXXx;,,,:,::;;;;;;+;;;;::;xxxx;,;;x+:.,+XX;;+x&amp;.                           </tspan>
+<tspan x="24" y="263">           ;$&amp;&amp;$;::;,,:,:;;;;;;;;;;;;;:;xxxXX;::+,x+,,::;+++x:.                           </tspan>
+<tspan x="24" y="269">           ,;;x$&amp;Xx:,,::::;;;;;;;;;;;;;+xxXXX+:;x.;;,..;+++xx.&amp;,                          </tspan>
+<tspan x="24" y="275">            +x+;x&amp;&amp;X:,,::;;;;;;;;;;;;+XxXXXX$+;Xx.,.,:xx+++x; x&amp;;.                        </tspan>
+<tspan x="24" y="281">            :+xXXxX&amp;x,,:;;;;;;;;;;:;xXxxXXxX$+;XX++xXXx;+++x. ,&amp;&amp;&amp;.                       </tspan>
+<tspan x="24" y="287">             :;;xx$$&amp;;,::;;;;;;;:;+XxxxXXXXXX+;XxXXXxx;+++x.. ;&amp;&amp;&amp;&amp;.                      </tspan>
+<tspan x="24" y="293">              ;;;+++x+.::;;;;;;;;xXxxXXXXX$Xx+xXxxxx;;;+++,. .$&amp;&amp;&amp;&amp;&amp;.                     </tspan>
+<tspan x="24" y="299">             ;,:::;;;+,,;;;;;;;+xxXxXXxXX$Xx++xxXx+;;++++.. ,$&amp;&amp;&amp;&amp;&amp;&amp;;                     </tspan>
+<tspan x="24" y="305">            ,$..:::;+;+,::;;++xXXXxX$X$$Xx+xx+xx++;;++x;.. ,$&amp;&amp;$$&amp;&amp;&amp;&amp;;                    </tspan>
+<tspan x="24" y="311">            &amp;&amp;;..;;;+;+;:;;+xxXXXXX$$$Xxxxxxx++++;+++x;.  ;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;$&amp;;                   </tspan>
+<tspan x="24" y="317">           :&amp;&amp;&amp;x,:+x+xXx+;xxxXXX$X$XXxxXXXxx+++++++x;.  .+&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;$$&amp;;.                 </tspan>
+<tspan x="24" y="323">           &amp;&amp;&amp;&amp;&amp;$XXX&amp;&amp;&amp;&amp;&amp;XXxXX$$$XxxxXxXxxx++++++x;.. . x&amp;&amp;&amp;&amp;$$$$&amp;&amp;&amp;$$&amp;&amp;&amp;.                </tspan>
+<tspan x="24" y="329">          ,&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;$XXx+xxxxxxXx++++xxxx;.. . .x&amp;&amp;&amp;&amp;$$$&amp;$&amp;&amp;$$$$&amp;&amp;&amp;,               </tspan>
+<tspan x="24" y="335">          :&amp;&amp;&amp;$&amp;&amp;&amp;$&amp;&amp;x;:;;;++XX++xxxx++++++xx+:.. .  .X&amp;&amp;&amp;$$$&amp;&amp;$&amp;&amp;&amp;$X$$$$&amp;&amp;:              </tspan>
+<tspan x="24" y="341">          ;&amp;&amp;$&amp;&amp;$&amp;$&amp;&amp;. .:::+x$&amp;;.:;;;++;+xx;.. .   .x&amp;&amp;&amp;&amp;$$&amp;&amp;$$$&amp;&amp;&amp;$X$$$$$&amp;&amp;:             </tspan>
+<tspan x="24" y="347">         ,&amp;&amp;&amp;$&amp;$&amp;$&amp;&amp;$..,:,;x&amp;&amp;&amp;x,,:;;;++x;... . ..x&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;$$X$$$$$$&amp;&amp;;            </tspan>
+<tspan x="24" y="353">         ;&amp;&amp;&amp;$$&amp;$$&amp;&amp;&amp;;.,,.;$&amp;&amp;&amp;X::;;+x+; .     ,x&amp;&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;$X$$$$$$$$&amp;&amp;;           </tspan>
+<tspan x="24" y="359">        ,&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;x ..+&amp;&amp;&amp;&amp;X;;+x+:.   . .:X&amp;&amp;&amp;&amp;$&amp;$&amp;&amp;&amp;&amp;$$$$$&amp;&amp;$$$X$$$$$$$$&amp;&amp;;          </tspan>
+<tspan x="24" y="365">        ;&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;$+ .x&amp;&amp;&amp;&amp;$x+;... . . :X&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;&amp;$$$$$$$$&amp;$$$$$$$$$$$$$&amp;&amp;;         </tspan>
+<tspan x="24" y="371">       .&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;.,X&amp;&amp;$+:...   . .;$&amp;&amp;&amp;&amp;&amp;&amp;$$&amp;&amp;&amp;$$$$$$$$$X$$$$X$$$$$$$$$$&amp;&amp;;        </tspan>
+<tspan x="24" y="377">       :&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;$;:+:....   . . ;$&amp;&amp;&amp;&amp;&amp;&amp;$$$$&amp;&amp;$$$$$$&amp;$$$$X$$$$$$$$$$$$$$$&amp;&amp;;       </tspan>
+<tspan x="24" y="383">      .&amp;&amp;&amp;$&amp;$$$&amp;&amp;&amp;&amp;&amp;&amp;;.+,. .    . .  :X&amp;&amp;&amp;&amp;$&amp;$$$$$$&amp;$$$$$$$$$$$$$$$$X$$$$$$$$$$$$&amp;&amp;;      </tspan>
+<tspan x="24" y="389">      :&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;x   . .  . .x&amp;&amp;&amp;&amp;$$&amp;$$$$$$&amp;$&amp;$$$&amp;$$$$$$$$X$$$$$$$$$$$$$$$$&amp;&amp;:     </tspan>
+<tspan x="24" y="395">     ,&amp;&amp;&amp;$&amp;$$$$&amp;&amp;&amp;&amp;&amp;$&amp;&amp;&amp;&amp;:.  . .  ;$&amp;&amp;&amp;$$$$$$$$&amp;&amp;&amp;$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$&amp;&amp;:    </tspan>
+<tspan x="24" y="401">    ,&amp;&amp;&amp;$$$$$$&amp;&amp;&amp;&amp;&amp;$&amp;&amp;$&amp;&amp;&amp;; .   .x&amp;&amp;&amp;&amp;$$$$$&amp;&amp;&amp;&amp;&amp;&amp;$$$$$$$$$$$$$$X$$XX$$$$$$$$$$$$$$$$&amp;&amp;:   </tspan>
+<tspan x="24" y="407">   ;&amp;&amp;$$&amp;$$$X$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;&amp;&amp;X  . ,X&amp;&amp;&amp;$$$$$$$&amp;$$$$$$$$$$$$$$$$$$$$X$$$X$$$$$$$$X$$$$$$$&amp;&amp;,  </tspan>
+<tspan x="24" y="413">  ;&amp;&amp;$$$$$$$$&amp;&amp;&amp;&amp;$$$&amp;&amp;&amp;&amp;X+. . ;&amp;&amp;&amp;&amp;$$$$$$$$&amp;$$$$$$$$$$$$$$$$$$$X$X$X$$$$$$$$$$$$$$$$$&amp;&amp;&amp;. </tspan>
+<tspan x="24" y="419"> :&amp;&amp;$$$$$$$$$&amp;&amp;&amp;$$X&amp;&amp;&amp;X:. . .x&amp;&amp;&amp;$$$$$$$$$&amp;&amp;$$$$$$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$$&amp;&amp;; </tspan>
+<tspan x="24" y="425">,&amp;&amp;&amp;$$$$$$$$$&amp;&amp;$$&amp;$&amp;&amp;x.. . ,X&amp;&amp;&amp;$$$$$$$$XX&amp;$$$$$$$$$$$$$$$$$$$$$X$X$X$X$$$$$$$$$$$$$$$$&amp;&amp;,</tspan>
 </text>
 <text x="390" y="30" fill="#24292f">
 <tspan x="390" y="30">diogo@diogoslsceno</tspan> -----------------------------------------
